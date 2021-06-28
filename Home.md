@@ -3,16 +3,27 @@
 This wiki aims to be the main resource of documentation and guides for anyone using this software.  
 As of now, only select parts of MaMiCo are documented.
 You can find them here:
-## Couette Scenario
+### General
+* [[Cell Indexing Semantics]]
+* [[Python Interface]]
+### Couette Scenario
+* [[Configuration: Couette]]
 * [[Synthetic MD]]
-## Kármán Vortex Street Scenario
-* [[MaMiCo's Python Interface]]
-## Filtering System
+### Kármán vortex street
+* [[Configuration: KVS]]
+### Filtering System
+* [[FilterPipelines and FilterSequences]]
+* [[Configuration: Filtering]]
 * [[Dynamic Filtering]]
 * [[Sequential Filters]]
-* [[Filter Junctions]]
-## Automated Testing Systems
-
+* [[FilterJunctions]]
+* [[Asymmetrical Filter Junctions]]
+* [[List of Filters]]
+* [[List of Junctors]]
+### Automated Testing Systems
+* [[Compilation Testing]]
+* [[Unit Testing]]
+* [[Simulation Testing]]
 
 ***
 
