@@ -12,11 +12,11 @@ You can find them here:
 ### Kármán vortex street
 * [[Configuration: KVS]]
 ### Filtering System
-* [[FilterPipelines and FilterSequences]]
+* [[Filter Pipelines and Filter Sequences]]
 * [[Configuration: Filtering]]
 * [[Dynamic Filtering]]
 * [[Sequential Filters]]
-* [[FilterJunctions]]
+* [[Filter Junctions]]
 * [[Asymmetrical Filter Junctions]]
 * [[List of Filters]]
 * [[List of Junctors]]
