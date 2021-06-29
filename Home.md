@@ -9,7 +9,7 @@ You can find them here:
 ### Couette Scenario
 * [[Configuration: Couette]]
 * [[Synthetic MD]]
-### Kármán vortex street Scenario
+### Kármán Vortex Street Scenario
 * [[Configuration: KVS]]
 ### Filtering System
 * [[Filter Pipelines and Filter Sequences]]
