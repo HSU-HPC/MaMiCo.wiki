@@ -9,7 +9,9 @@ We try to push the following naming conventions for that in order to reduce erro
 2. `global` means indexing relative to the entire domain on all ranks.  
 `local` means indexing corresponding to cells on this rank only.
 3. `mamico` means indexing relative to the entire coupled MD domain.  
-`md2Macro` or `m2m` means indexing relative to the MD-To-Macro domain. This subdomain of the MD only contains all cells that will be sent to the CS.
+`md2Macro` or `m2m` means indexing relative to the MD-To-Macro domain. This subdomain of the MD only contains all cells that will be sent to the macro solver.  
+
+Note that generally, indices are nonnegative and are thus represented by unsigned types.
 
 ### Future Plans
 We plan to introduce a type system implicitly converting indices to always fit the desired use case, which will make this convention obsolete.
