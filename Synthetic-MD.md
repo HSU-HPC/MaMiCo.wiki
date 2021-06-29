@@ -15,4 +15,5 @@ Note that currently, synthetic MD can only be used in sequential configurations.
 If you wish to use the sequence name "SYNTHETIC-MD" for other purposes, you can change the name of the sequence looked up by this feature in [CouetteTest.h](https://github.com/HSU-HPC/MaMiCo/blob/piet/coupling/tests/CouetteTest.h#L32).
 
 ### Future Plans
-We plan to eliminate as many of the restrictions, i.e. regarding concurrency, that synthetic MD in its current form faces as possible in the future.
+We plan to eliminate as many of the restrictions, i.e. regarding concurrency, that synthetic MD in its current form faces as possible in the future.  
+Adding this feature to other scenarios is while certainly possible not planned currently.
