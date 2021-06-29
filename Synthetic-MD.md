@@ -10,7 +10,7 @@ We decided to implement a slight redesign as a [[Dynamically Linked Filter | Dyn
 5. Go on as usual, as described in [[Configuration: Couette]].
 
 You can find an example configuration using synthetic MD at **TODO**.  
-If you have trouble understanding how MaMiCo's filtering system works in general, have a look at [[Filter Pipelines and Filter Sequences]].  
+If you have trouble understanding how MaMiCo's filtering system works in general, have a look at [[Configuration: Filtering]].  
 Note that currently, synthetic MD can only be used in sequential configurations. You can find more detail on this in the .xml templates.  
 If you wish to use the sequence name "SYNTHETIC-MD" for other purposes, you can change the name of the sequence looked up by this feature in [CouetteTest.h](https://github.com/HSU-HPC/MaMiCo/blob/piet/coupling/tests/CouetteTest.h#L32).
 
