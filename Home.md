@@ -6,6 +6,9 @@ You can find them here:
 ### General
 * [[Cell Indexing Semantics]]
 * [[Python Interface]]
+### Coupling
+* [[Macroscopic Cell Service]]
+* [[Transfer Strategies]]
 ### Couette Scenario
 * [[Configuration: Couette]]
 * [[Synthetic MD]]
