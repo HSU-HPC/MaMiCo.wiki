@@ -6,7 +6,7 @@ This page gives an overview of all supported Junctor types of MaMiCo's filtering
 TODO
 
 ### Asymmetrical Junctors
-Currently, no asymmetrical Junctors are implemented.
+#### WriteToFileJunctor
 
 ### See also
 * [[List of Filters]]
