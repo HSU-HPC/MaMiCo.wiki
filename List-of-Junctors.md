@@ -7,6 +7,7 @@ TODO
 
 ### Asymmetrical Junctors
 #### WriteToFileJunctor
+TODO
 
 ### See also
 * [[List of Filters]]
