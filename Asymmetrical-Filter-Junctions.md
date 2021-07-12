@@ -25,5 +25,7 @@ Instead, the underlying `FilterPipeline` will look for the following:
 * If the XML tag contains contains `outer` but no other valid input identifer, a runtime error is thrown.
 * If the XML tag contains contains `outer` and two or more other valid input identifiers, a runtime error is thrown.
 
+**TODO: Visualisation**  
+
 ### Future Plans
 Supporting more than two input sets would be a possible future expansion of this concept. As there is currently no demand for this feature , this is however not planned to be implemented in the near future. 
