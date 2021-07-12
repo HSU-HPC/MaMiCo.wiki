@@ -17,7 +17,7 @@ They then apply some procedure utilizing both partitions, while only producing a
 A list of all available asymmetrical Junctors can be found [[here | List of Junctors]].
 
 ### Using Asymmetrical Filtering Components
-Currently, this feature was designed for one specific use case: Using MD-To-Macro as primary input while sampling data from the outer rest of the coupled MD domain. Similar to how the input identifier `md` corresponds to unfiltered MD data when initializing a sequence, `outer` is interpreted as referring to this outer MD domain. Further details on input identifiers and more can be found [[here | Configuration: Filtering]].
+Currently, this feature was designed for one specific use case: Using MD-To-Macro as primary input while sampling macro solver data from the outer rest of the coupled MD domain. Similar to how the input identifier `md` corresponds to unfiltered MD data when initializing a sequence, `outer` is interpreted as referring to this outer MD domain. Further details on input identifiers and more can be found [[here | Configuration: Filtering]].
  
 In analogy to how the filtering system automatically deducts from its config whether to create a standard `FilterSequence` or a `FilterJunction`, explicit configuration is not required for asymmetrical Junctions and their Junctors either.  
 Instead, the underlying `FilterPipeline` will look for the following:  
