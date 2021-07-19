@@ -21,13 +21,13 @@ You can also compile this Python library for testing purposes using CMake via Ma
 
 ### Coupling
 #### Interfaces
-##### Function 1
-_Example:_  
-##### Function 2
-_Example:_  
-##### Function 3
-_Example:_  
+**`coupling.MDSimulation`**:  
+Interface providing access to the microscopic solver, e.g. a SimpleMD instance.  Initialized in `coupling.getMDSimulation`.  
+_Example:_ TODO Example for interface?
 #### Services  
+**`coupling.MacroscopicCellService`**:  
+High-level service class to manage solver interfaces and execute steps of coupling process.  
+_Example:_  TODO find meaningful 3-10 line example
 ### Tarch
 All user interfaces handling configuration files and providing other utility functions can be found in `mamico.tarch.configuration` and `mamico.tarch.utils` respectively.  
 #### Configurations
