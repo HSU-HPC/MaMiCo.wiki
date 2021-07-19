@@ -20,6 +20,7 @@ import mamico.coupling
 You can also compile this Python library for testing purposes using CMake via MaMiCo's [[Compilation Testing]] module. Note that it is planned to make CMake the primary build system, replacing the `make.sh` script mentioned above in the future.
 
 ### Coupling
+This submodule is where you can find the main high level parts of MaMiCo, namely interfaces to macroscopic and microscopic solvers and service classes managing the coupling process.
 #### Interfaces
 **`coupling.MDSimulation`**:  
 Interface providing access to the microscopic solver, e.g. a SimpleMD instance.  Initialized in `coupling.getMDSimulation`.  
