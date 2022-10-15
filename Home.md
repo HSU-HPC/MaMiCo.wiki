@@ -6,6 +6,7 @@ You can find them here:
 ### General
 * [[Cell Indexing Semantics]]
 * [[Python Interface]]
+* [[Index Cheatsheet]]
 ### Coupling
 * [[Macroscopic Cell Service]]
 * [[Transfer Strategies]]
