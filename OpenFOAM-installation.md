@@ -2,7 +2,7 @@
 
 1. Download Source Code from https://dl.openfoam.com/source/v2206/OpenFOAM-v2206.tgz
 2. Unzip OpenFOAM-v2206.tgz `$ gunzip OpenFOAM-v2206.tgz`
-3. Create a folder for the build environment, e.g. in `home` do `mkdir openfoam` and paste source code files into the new directory
+3. Create a folder for the build environment, e.g. in `home` do `$ mkdir openfoam` and paste source code files into the new directory
 4. Source the build environment, e.g. `$ source ~/openfoam/OpenFOAM-v2206/etc/bashrc`
 5. Check for system compatibility `$ foamSystemCheck`
 6. Move into the OpenFOAM-v2206 folder and do `$ foam`
