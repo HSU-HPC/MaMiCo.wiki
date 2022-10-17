@@ -4,6 +4,7 @@ This wiki aims to be the main resource of documentation and guides for anyone us
 As of now, only select parts of MaMiCo are documented.
 You can find them here:
 ### General
+* [[OpenFOAM installation]]
 * [[Cell Indexing Semantics]]
 * [[Python Interface]]
 * [[Index Cheatsheet]]
