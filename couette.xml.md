@@ -127,4 +127,23 @@ In the following the meaning behind the settings as found in the 'couette.xml' w
 * filename
 * write-every-timestep
 
-**domain-configuration**
+### domain-configuration
+* xy____init-from-sequential-checkpoint
+* molecules-per-direction
+* domain-size
+* domain-offset
+* cutoff-radius
+* linked-cell-size
+* k_B
+* block-size
+
+*[multiple directions]
+
+### molecular-dynamics
+
+### filter-pipeline
+### per-instance
+* output
+
+### post-multi-instance
+* output
