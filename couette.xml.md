@@ -9,7 +9,7 @@ In the following the meaning behind the settings as found in the 'couette.xml' w
 * wall-init-velocity
   The initial velocity of the wall, stored in a 3-dimensional double-valued vector. Note that it will only be used when `wall-init-cycles` is unequal to zero.
 * wall-init-cycles
-  The number of coupling cycles in which the velocity defined in `wall-init-velocity` instead of `wall-velocity´ is to be used. The transition from `wall-init-velocity` to `wall-velocity` will not be interpolated.
+  The number of coupling cycles in which the velocity defined in `wall-init-velocity` instead of `wall-velocity` is to be used. The transition from `wall-init-velocity` to `wall-velocity` will not be interpolated.
 * wall-velocity
   The velocity of the wall, stored in a 3-dimensional double-valued vector.
 * wall-oscilations
