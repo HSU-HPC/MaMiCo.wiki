@@ -41,7 +41,7 @@ In the following the meaning behind the settings as found in the 'couette.xml' w
 * foam-setup-folder
 * boundaries-with-MD
 
-###microscopic-solver
+### microscopic-solver
 * type
 * temperature
 * equilibrium-steps
