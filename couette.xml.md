@@ -1,6 +1,6 @@
 In the following the meaning behind the settings as found in the 'couette.xml' will be explained.
 
-### couette-test
+### **couette-test**
 ### domain
 
 * channelheight
@@ -105,25 +105,25 @@ In the following the meaning behind the settings as found in the 'couette.xml' w
 * epsilon
 * mean-velocity
 
-**mpi-configuration**
+### mpi-configuration
 * number-of-processes
 
-**simulation-configuration**
+### simulation-configuration
 * dt
 * number-of-timesteps
 * reorganise-memory-every-timesteps
 * cumpute-macroscopic-quantities-every-timestep
 * fix-seed
 
-** vtk-configuration**
+### vtk-configuration
 * filename
 * write-every-timestep
 
-**adios2-configuration**
+### adios2-configuration
 * directory-name
 * write-every-timestep
 
-**checkpoint-configuration**
+### checkpoint-configuration
 * filename
 * write-every-timestep
 
