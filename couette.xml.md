@@ -21,7 +21,7 @@ In the following the meaning behind the settings as found in the 'couette.xml' w
 * two-way-couping
   If enabled MD data is used as boundary conditions for macro solver. Best leave set to `no`.
 * send-from-md-to-macro **???**
-  If enabled MD data is transferred, merging and communications to macroscopic solver ranks is allowed.
+  If enabled MD data is transferred, merging and communications to macroscopic solver ranks is allowed. This won't let MD results influence the marco-scale solver but it used for the generation of .csv-files.
 * filter-init-cycles
   Sets the number of cycles that are run prior to the couette simulation in which where two-way-coupling and compute-snr are forced disabled. Can be used for initialization of the noise filter.
 * write-csv-every-timestep
