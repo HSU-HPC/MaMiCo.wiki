@@ -16,7 +16,7 @@ You can find them here:
 * [[Configuration: Couette]]
 * [[Synthetic MD]]
 ### Kármán Vortex Street Scenario
-* [[Configuration: KVS]]
+* [[Setup and Configuration: KVS]]
 ### Filtering System
 * [[Filter Pipelines and Filter Sequences]]
 * [[Configuration: Filtering]]
