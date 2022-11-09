@@ -110,7 +110,8 @@ Standard-Values for a working initial setup are provided.
 * number-of-processes
 
 ### simulation-configuration
-* dt
+* dt 
+  >time step size within the molecular dynamics solver. Best leave to the standard value of 0.005 to avoid instability<
 * number-of-timesteps
 * reorganise-memory-every-timesteps
 * cumpute-macroscopic-quantities-every-timestep
@@ -138,7 +139,7 @@ Standard-Values for a working initial setup are provided.
 * k_B
 * block-size
 
-*[multiple directions]
+*[multiple directions] 
 
 ### molecular-dynamics
 
