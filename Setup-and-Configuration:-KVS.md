@@ -3,7 +3,7 @@
 3. from `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvs.xml`
 4. from `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder
 5. install coloredlogs library via `$ python 3 -m pip install --user coloredlogs`
-6. via ´$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with 
-   pybind11, exit via  `c > g`
+6. via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with 
+   pybind11, exit via `c > g`
 7. in `kvstest.py` ensure that `import pythonfilters as pf` is not included in the script.
 8. execute via `$ python3 kvstest.py`
