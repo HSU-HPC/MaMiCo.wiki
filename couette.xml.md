@@ -82,6 +82,7 @@ Standard-Values for a working initial setup are provided.
 
 ### boundary-force
 * type
+  >standard value is `zhou-boundary-force`. The Zhou boundary force compensates for the fact that at the boundaries of the MD domains there are no further molecules to effect the 
 * west
 * east
 * north
