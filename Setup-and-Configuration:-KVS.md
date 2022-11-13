@@ -1,3 +1,4 @@
+###NOTE: Add module check
 1. move to your MaMiCo build folder
 2. from `~/.../MaMiCo/examples` copy `kvstest.xml.template` to your build folder as `kvs.xml`
 3. from `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvs.xml`
@@ -7,3 +8,4 @@
    pybind11, exit via `c > g`
 7. in `kvstest.py` ensure that `import pythonfilters as pf` is not included in the script.
 8. execute via `$ python3 kvstest.py`
+###NOTE: Add HSUper config
