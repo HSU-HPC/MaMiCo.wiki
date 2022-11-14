@@ -15,6 +15,7 @@ You can find them here:
 * [[couette.xml]]
 * [[Configuration: Couette]]
 * [[Synthetic MD]]
+* [[Run Couette on HSUper]]
 ### Kármán Vortex Street Scenario
 * [[Setup and Configuration: KVS]]
 ### Filtering System
