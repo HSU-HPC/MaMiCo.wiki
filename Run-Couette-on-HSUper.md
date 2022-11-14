@@ -24,5 +24,5 @@
   `1) cmake/3.23.1`     
   `2) gcc/12.1.0`     
   `3) openmpi/4.1.3-cuda`
-* now compile cmake via `make -j32 mamico_pybind`
+* now compile cmake via `make -j8 mamico_pybind`
 * Ad last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
