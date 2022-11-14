@@ -20,4 +20,9 @@
 * you may check the used gcc version using `gcc --version`
 * you may check the available mpi versions using `module spider openmpi`
 * load the mpi module via `ml openmpi`
-* For using add-ons such as pybind make use to load the corresponding module via `ml USER-SPACK` and subsequently `spack load py-pybind11@2.9.1`. After the first command 
+* For using add-ons such as pybind make use to load the corresponding module via `ml USER-SPACK` and subsequently `spack load py-pybind11@2.9.1`. After the first command ideally the following module should be listed 
+  `1) cmake/3.23.1`     
+  `2) gcc/12.1.0`     
+  `3) openmpi/4.1.3-cuda`
+* now compile cmake via `make -j32 mamico_pybind`
+* Ad last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
