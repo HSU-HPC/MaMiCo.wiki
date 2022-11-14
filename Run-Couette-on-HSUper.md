@@ -5,9 +5,10 @@
 * Compile configuration `make`
   If you get the error 
   ```
-  /beegfs/home/e/e778002/git_workspace/MaMiCo/coupling/python-binding/mamico.cpp: In lambda function:
-  /beegfs/home/e/e778002/git_workspace/MaMiCo/coupling/python-binding/mamico.cpp:599:122: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+  /beegfs/home/e/USER_ID/ ... /MaMiCo/coupling/python-binding/mamico.cpp: In lambda function:
+  /beegfs/home/e/USER_ID/ ... /MaMiCo/coupling/python-binding/mamico.cpp:599:122: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
   [](const tarch::utils::MultiMDService<3>& s) { return (void*)(s.getLocalCommunicator()); });
+                                                                                        ^
   compilation terminated due to -Wfatal-errors.
   cc1plus: all warnings being treated as errors
   make[2]: *** [CMakeFiles/mamico_pybind.dir/build.make:118: CMakeFiles/mamico_pybind.dir/coupling/python-binding/mamico.cpp.o] Error 1
