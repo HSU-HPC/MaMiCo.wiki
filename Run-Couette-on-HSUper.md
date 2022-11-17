@@ -16,6 +16,7 @@
   make: *** [Makefile:91: all] Error 2
    ```
   ... the wrong MPI-version may be used, which is determined by the currently active g++ compiler version.
+
 6. make sure to load gcc 12.1.0 via `ml gcc`
 7. you may check the used gcc version using `gcc --version`
 8. you may check the available mpi versions using `module spider openmpi`
