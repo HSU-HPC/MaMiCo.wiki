@@ -3,19 +3,19 @@
 3. Generate cmake files `cmake ..`
 4. Generate cmake settings `ccmake .` > "c" > "g"
 5. Compile configuration `make`
-  If you get the error ...
-  ```
-  /beegfs/home/e/USER_ID/ ... /MaMiCo/coupling/python-binding/mamico.cpp: In lambda function:
-  /beegfs/home/e/USER_ID/ ... /MaMiCo/coupling/python-binding/mamico.cpp:599:122: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
-  [](const tarch::utils::MultiMDService<3>& s) { return (void*)(s.getLocalCommunicator()); });
-                                                                                        ^
-  compilation terminated due to -Wfatal-errors.
-  cc1plus: all warnings being treated as errors
-  make[2]: *** [CMakeFiles/mamico_pybind.dir/build.make:118: CMakeFiles/mamico_pybind.dir/coupling/python-binding/mamico.cpp.o] Error 1
-  make[1]: *** [CMakeFiles/Makefile2:199: CMakeFiles/mamico_pybind.dir/all] Error 2
-  make: *** [Makefile:91: all] Error 2
+   If you get the error ...
    ```
-  ... the wrong MPI-version may be used, which is determined by the currently active g++ compiler version.
+   /beegfs/home/e/USER_ID/ ... /MaMiCo/coupling/python-binding/mamico.cpp: In lambda function:
+   /beegfs/home/e/USER_ID/ ... /MaMiCo/coupling/python-binding/mamico.cpp:599:122: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+   [](const tarch::utils::MultiMDService<3>& s) { return (void*)(s.getLocalCommunicator()); });
+                                                                                        ^
+   compilation terminated due to -Wfatal-errors.
+   cc1plus: all warnings being treated as errors
+   make[2]: *** [CMakeFiles/mamico_pybind.dir/build.make:118: CMakeFiles/mamico_pybind.dir/coupling/python-binding/mamico.cpp.o] Error 1
+   make[1]: *** [CMakeFiles/Makefile2:199: CMakeFiles/mamico_pybind.dir/all] Error 2
+   make: *** [Makefile:91: all] Error 2
+   ```
+   ... the wrong MPI-version may be used, which is determined by the currently active g++ compiler version.
 
 6. make sure to load gcc 12.1.0 via `ml gcc`
 7. you may check the used gcc version using `gcc --version`
