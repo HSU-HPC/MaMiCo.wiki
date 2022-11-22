@@ -8,6 +8,7 @@ You can find them here:
 * [[Cell Indexing Semantics]]
 * [[Python Interface]]
 * [[Index Cheatsheet]]
+* [[Github Setup]]
 ### Coupling
 * [[Macroscopic Cell Service]]
 * [[Transfer Strategies]]
