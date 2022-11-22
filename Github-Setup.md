@@ -4,4 +4,4 @@
 * Check your data via `$ git config --list` 
   * You may edit your data via `$ cd .git` > `$ nano config`
 * Now clone MaMiCo via `$ git clone https://github.com/HSU-HPC/MaMiCo.git`
-**You can now build MaMiCo**
+**You must now build MaMiCo**
