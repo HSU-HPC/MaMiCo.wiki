@@ -1,4 +1,4 @@
-1. Clone the MaMiCo GitHub Tutorial
+1. Clone MaMiCo (see affiliated subsection in Wiki)
 2. Within `~/.../MaMiCo` create a build folder `mkdir build`
 3. Generate cmake files `cmake ..`
 4. Generate cmake settings `ccmake .` > "c" > "g"
@@ -27,7 +27,7 @@
 12. Make sure to copy the couette.xml.template from the /examples folder to your build folder as couette.xml 
 13. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
 
-###Example Job-File
+### Example Job-File
   A working example for a job file can be seen here:
   * Create a file with the `.job`-extension, e.g. `MaMiCo_Test.job`
   * The content of this file may look like the following:
