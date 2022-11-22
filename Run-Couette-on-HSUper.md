@@ -26,3 +26,25 @@
 11. now compile cmake via `make -j8 mamico_pybind`
 12. Make sure to copy the couette.xml.template from the /examples folder to your build folder as couette.xml 
 13. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
+
+###Example Job-File
+  A working example for a job file can be seen here:
+  * Create a file with the `.job`-extension, e.g. `MaMiCo_Test.job`
+  * The content of this file may look like the following:
+  ```
+  #!/bin/bash 
+
+  #SBATCH --job-name=MaMiCo_couette_test # specifies a user-defined job name 
+  #SBATCH --nodes=1                 # number of compute nodes to be used 
+  #SBATCH --ntasks=8                # number of MPI processes 
+  #SBATCH --partition=dev           # partition (small_shared, small, medium, small_fat, sm$
+                                    # special partitions: large (for selected users only!) 
+                                    # job configuration testing partition: dev 
+  #SBATCH --cpus-per-task=1         # number of cores per process 
+  #SBATCH --time=01:00:00           # maximum wall clock limit for job execution 
+  #SBATCH --output=MaMiCo_couette_test_%j.log # log file which will contain all output 
+
+  # commands to be executed 
+  cd $HOME/git_workspace/MaMiCo/build
+  ./couette 
+  ```
