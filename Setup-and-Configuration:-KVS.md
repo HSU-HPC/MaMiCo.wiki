@@ -9,6 +9,7 @@
 7. in `kvstest.py` ensure that `import pythonfilters as pf` is not included in the script.
 8. execute via `$ python3 kvstest.py`
 
-###NOTE: Add HSUper config
+**Running HSUper**
 1. On HSUper ensure pybind is loaded via `module load py-pybind11`
 2. Trying to run the python-scipt now will likely print the error message `ModuleNotFoundError: No module named 'mamico'`
+**WORK IN PROGRESS**
