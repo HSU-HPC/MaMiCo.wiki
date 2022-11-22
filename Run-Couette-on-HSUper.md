@@ -48,3 +48,4 @@
   cd $HOME/git_workspace/MaMiCo/build
   ./couette 
   ```
+  * Now submit the job via `$ sbatch MaMiCo_Test.job` 
