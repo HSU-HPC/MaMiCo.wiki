@@ -5,10 +5,10 @@
 5. Make sure to load gcc 12.1.0 via `ml gcc`
 6. Load gcc via `$ ml gcc` and via `$ gcc --version` make sure gcc 12.1.0 is loaded
 7. You may check the available mpi versions using `module spider openmpi`
-8. Load the mpi module via `ml openmpi`
-9. For using add-ons such as pybind make use to load the corresponding module via `ml USER-SPACK` and subsequently `spack load py-pybind11@2.9.1`. After the first command ideally the following module should be listed 
+8. Load the mpi module via `$ ml openmpi`
+9. For using add-ons such as pybind make use to load the corresponding module via `$ ml USER-SPACK` and subsequently `$ spack load py-pybind11@2.9.1`. After the first command ideally the following module should be listed 
   > `1) cmake/3.23.1`     `2) gcc/12.1.0`     `3) openmpi/4.1.3-cuda`
-10. now compile cmake via `make -j8 mamico_pybind`
+10. now compile cmake via `$ make -j8 mamico_pybind`
 11. Make sure to copy the couette.xml.template from the /examples folder to your build folder as couette.xml 
 12. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
 
