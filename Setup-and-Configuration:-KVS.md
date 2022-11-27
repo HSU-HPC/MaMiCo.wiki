@@ -16,11 +16,12 @@
 * from `~/.../MaMiCo/examples` copy `kvs.xml.template` to your build folder as `kvs.xml` e.g. `$ cp ~/git_workspace/MaMiCo/examples/kvs.xml.template kvs.xml`
 * from `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini` e.g. `$ cp ~/git_workspace/MaMiCo/examples/kvstest.ini.template kvstest.ini`
 * from `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder e.g. `$ cp ~/git_workspace/MaMiCo/coupling/tests/kvs-lbmpy/kvstest.py kvstest.py`
-* Load py-pybind11 `$ ml py-pybind11`
+* Load spack via `$ ml USER-SPACK`
+* Load pybind11 via `$ spack load py-pybind11@2.9.1`
 * Load cmake `$ ml cmake`
-* Load gcc via `$ ml gcc` and via `$ GCC --version` make sure gcc 12.1.0 is loaded
-* Load MPI as pybind11 requires it `$ ml mpi`
+* Load gcc via `$ ml gcc` and via `$ gcc --version` make sure gcc 12.1.0 is loaded
+* Load MPI as pybind11 requires it `$ ml openmpi`
 * `$ cmake ..`
-* via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with pybind11, exit via `c > c > g`
+* via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with pybind11, exit via "c" > "c" > "g"
 * compile MaMiCo via `$ make -j16`
 If trying to run tvstest.py on HSUper prints the error message `ModuleNotFoundError: No module named 'mamico'` rebuild MaMiCo as you may have compiled MaMiCo using the wrong python version. Ensure that Python 3.9.12 is used and rebuild MaMiCo.
