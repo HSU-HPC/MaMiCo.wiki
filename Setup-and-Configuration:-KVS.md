@@ -1,3 +1,4 @@
+**Running kvstest locally**
 1. Move to your MaMiCo build folder
 2. From `~/.../MaMiCo/examples` copy `kvs.xml.template` to your build folder as `kvs.xml`
 3. From `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini`
@@ -8,7 +9,7 @@
 7. In `kvstest.py` ensure that the line `import pythonfilters as pf` is not included in the script
 8. Execute via `$ python3 kvstest.py`
 
-**Running HSUper**
+**Running kvstest on HSUper**
 1. Clone the MaMiCo-github [[GitHub Setup]]
 2. Create a build folder `$ mkdir build`
 3. Move to build folder `$ cd build`
