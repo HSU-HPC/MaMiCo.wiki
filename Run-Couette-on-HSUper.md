@@ -1,3 +1,4 @@
+(tested on 27th Nov 2022)
 1. Clone MaMiCo (see affiliated subsection in Wiki [[GitHub Setup]])
 2. Within `~/.../MaMiCo` create a build folder `mkdir build`
 3. Generate cmake files `cmake ..`
