@@ -1,21 +1,21 @@
 ###NOTE: Add module check
-1. move to your MaMiCo build folder
-2. from `~/.../MaMiCo/examples` copy `kvs.xml.template` to your build folder as `kvs.xml`
-3. from `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini`
-4. from `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder
-5. install coloredlogs library via `$ python3 -m pip install --user coloredlogs`
-6. via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with 
+1. Move to your MaMiCo build folder
+2. From `~/.../MaMiCo/examples` copy `kvs.xml.template` to your build folder as `kvs.xml`
+3. From `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini`
+4. From `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder
+5. Install coloredlogs library via `$ python3 -m pip install --user coloredlogs`
+6. Via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with 
    pybind11, exit via `c > g`
-7. in `kvstest.py` ensure that the line `import pythonfilters as pf` is not included in the script
-8. execute via `$ python3 kvstest.py`
+7. In `kvstest.py` ensure that the line `import pythonfilters as pf` is not included in the script
+8. Execute via `$ python3 kvstest.py`
 
 **Running HSUper**
-1`spack load py-pybind11@2.9.1`. clone the MaMiCo-github [[GitHub Setup]]
-2. create a build folder `$ mkdir build`
-3. move to build folder `$ cd build`
-4. from `~/.../MaMiCo/examples` copy `kvs.xml.template` to your build folder as `kvs.xml` e.g. `$ cp ~/git_workspace/MaMiCo/examples/kvs.xml.template kvs.xml`
-5. from `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini` e.g. `$ cp ~/git_workspace/MaMiCo/examples/kvstest.ini.template kvstest.ini`
-6. from `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder e.g. `$ cp ~/git_workspace/MaMiCo/coupling/tests/kvs-lbmpy/kvstest.py kvstest.py`
+1. Clone the MaMiCo-github [[GitHub Setup]]
+2. Create a build folder `$ mkdir build`
+3. Move to build folder `$ cd build`
+4. From `~/.../MaMiCo/examples` copy `kvs.xml.template` to your build folder as `kvs.xml` e.g. `$ cp ~/git_workspace/MaMiCo/examples/kvs.xml.template kvs.xml`
+5. From `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini` e.g. `$ cp ~/git_workspace/MaMiCo/examples/kvstest.ini.template kvstest.ini`
+6. From `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder e.g. `$ cp ~/git_workspace/MaMiCo/coupling/tests/kvs-lbmpy/kvstest.py kvstest.py`
 7. Load spack via `$ ml USER-SPACK`
 8. Load pybind11 via `$ spack load py-pybind11@2.9.1`
 9. Load cmake `$ ml cmake`
