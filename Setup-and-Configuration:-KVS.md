@@ -32,8 +32,24 @@
   * Create a file with the `.job`-extension, e.g. `kvstest.job`
   * The content of this file may look like the following:
   ```
-  odsifghiuhsigskilhiergiubisfjdvnblhbeigrasbvfgluabgvuiawegbofiboasuebfotibaefi
-###############################################################################################################################
+  #!/bin/bash 
+
+#SBATCH --job-name=kvs_test       # specifies a user-defined job name 
+#SBATCH --nodes=1                 # number of compute nodes to be used 
+#SBATCH --ntasks=8                # number of MPI processes 
+#SBATCH --partition=dev           # partition (small_shared, small, medium, small_fat, sm$
+                                  # special partitions: large (for selected users only!) 
+                                  # job configuration testing partition: dev 
+#SBATCH --cpus-per-task=1         # number of cores per process 
+#SBATCH --time=00:30:00           # maximum wall clock limit for job execution 
+#SBATCH --output=kvs_test_%j.log  # log file which will contain all output 
+
+# commands to be executed 
+
+cd $HOME/git_workspace/MaMiCo/build   #cd 
+
+python3 kvstest.py
+
   ```
   * Now submit the job via `$ sbatch kvstest.job` 
 
