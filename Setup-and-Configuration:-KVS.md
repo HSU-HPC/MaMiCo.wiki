@@ -1,4 +1,3 @@
-###NOTE: Add module check
 1. Move to your MaMiCo build folder
 2. From `~/.../MaMiCo/examples` copy `kvs.xml.template` to your build folder as `kvs.xml`
 3. From `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini`
