@@ -20,6 +20,7 @@
 * Load cmake `$ ml cmake`
 * Load gcc via `$ ml gcc` and via `$ GCC --version` make sure gcc 12.1.0 is loaded
 * Load MPI as pybind11 requires it `$ ml mpi`
-* via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with pybind11, exit via `c > g`
+* `$ cmake ..`
+* via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with pybind11, exit via `c > c > g`
 * compile MaMiCo via `$ make -j16`
 If trying to run tvstest.py on HSUper prints the error message `ModuleNotFoundError: No module named 'mamico'` rebuild MaMiCo as you may have compiled MaMiCo using the wrong python version. Ensure that Python 3.9.12 is used and rebuild MaMiCo.
