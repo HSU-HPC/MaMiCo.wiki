@@ -1,7 +1,7 @@
 1. Clone MaMiCo (see affiliated subsection in Wiki [[GitHub Setup]])
 2. Within `~/.../MaMiCo` create a build folder `mkdir build`
 3. Generate cmake files `cmake ..`
-4. Generate cmake settings `ccmake .` > "c" > "g"
+4. Generate cmake settings `ccmake .` > "c" > "c" > "g"
 5. make sure to load gcc 12.1.0 via `ml gcc`
 6. you may check the used gcc version using `gcc --version`
 7. you may check the available mpi versions using `module spider openmpi`
