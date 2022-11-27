@@ -2,10 +2,10 @@
 2. Within `~/.../MaMiCo` create a build folder `mkdir build`
 3. Generate cmake files `cmake ..`
 4. Generate cmake settings `ccmake .` > "c" > "c" > "g"
-5. make sure to load gcc 12.1.0 via `ml gcc`
-6. you may check the used gcc version using `gcc --version`
-7. you may check the available mpi versions using `module spider openmpi`
-8. load the mpi module via `ml openmpi`
+5. Make sure to load gcc 12.1.0 via `ml gcc`
+6. Load gcc via `$ ml gcc` and via `$ gcc --version` make sure gcc 12.1.0 is loaded
+7. You may check the available mpi versions using `module spider openmpi`
+8. Load the mpi module via `ml openmpi`
 9. For using add-ons such as pybind make use to load the corresponding module via `ml USER-SPACK` and subsequently `spack load py-pybind11@2.9.1`. After the first command ideally the following module should be listed 
   > `1) cmake/3.23.1`     `2) gcc/12.1.0`     `3) openmpi/4.1.3-cuda`
 10. now compile cmake via `make -j8 mamico_pybind`
