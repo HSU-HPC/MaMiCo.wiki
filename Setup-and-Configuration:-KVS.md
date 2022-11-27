@@ -9,7 +9,7 @@
 7. In `kvstest.py` ensure that the line `import pythonfilters as pf` is not included in the script
 8. Execute via `$ python3 kvstest.py`
 
-**Running kvstest on HSUper**
+**Running kvstest on HSUper** (tested on 27.11.2022)
 1. Clone the MaMiCo-github [[GitHub Setup]]
 2. Create a build folder `$ mkdir build`
 3. Move to build folder `$ cd build`
