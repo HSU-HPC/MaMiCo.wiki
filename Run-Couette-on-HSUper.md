@@ -10,7 +10,7 @@
   > `1) cmake/3.23.1`     `2) gcc/12.1.0`     `3) openmpi/4.1.3-cuda`
 10. now compile cmake via `$ make -j8 mamico_pybind`
 11. Make sure to copy the couette.xml.template from the /examples folder to your build folder as couette.xml 
-12. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
+12. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare); for an example see below...
 
 *  If after `$ make` you get the following error ...
    ```
