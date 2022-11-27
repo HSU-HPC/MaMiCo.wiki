@@ -2,16 +2,15 @@
 2. Within `~/.../MaMiCo` create a build folder `mkdir build`
 3. Generate cmake files `cmake ..`
 4. Generate cmake settings `ccmake .` > "c" > "g"
-
-6. make sure to load gcc 12.1.0 via `ml gcc`
-7. you may check the used gcc version using `gcc --version`
-8. you may check the available mpi versions using `module spider openmpi`
-9. load the mpi module via `ml openmpi`
-10. For using add-ons such as pybind make use to load the corresponding module via `ml USER-SPACK` and subsequently `spack load py-pybind11@2.9.1`. After the first command ideally the following module should be listed 
+5. make sure to load gcc 12.1.0 via `ml gcc`
+6. you may check the used gcc version using `gcc --version`
+7. you may check the available mpi versions using `module spider openmpi`
+8. load the mpi module via `ml openmpi`
+9. For using add-ons such as pybind make use to load the corresponding module via `ml USER-SPACK` and subsequently `spack load py-pybind11@2.9.1`. After the first command ideally the following module should be listed 
   > `1) cmake/3.23.1`     `2) gcc/12.1.0`     `3) openmpi/4.1.3-cuda`
-11. now compile cmake via `make -j8 mamico_pybind`
-12. Make sure to copy the couette.xml.template from the /examples folder to your build folder as couette.xml 
-13. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
+10. now compile cmake via `make -j8 mamico_pybind`
+11. Make sure to copy the couette.xml.template from the /examples folder to your build folder as couette.xml 
+12. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare)
 
 *  If after `$ make` you get the following error ...
    ```
