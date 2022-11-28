@@ -11,6 +11,7 @@
 
 **Running kvstest on HSUper** (tested on 28th Nov 2022)
 * Install Python Pandas via `$ python3 -m pip install --user pandas`
+* Install Python MatPlotLib via `$ python3 -m pip install --user matplotlib`
 1. Clone the MaMiCo-github [[GitHub Setup]]
 2. Create a build folder `$ mkdir build`
 3. Move to build folder `$ cd build`
