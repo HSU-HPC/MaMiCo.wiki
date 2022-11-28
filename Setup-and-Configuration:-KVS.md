@@ -9,7 +9,7 @@
 7. In `kvstest.py` ensure that the line `import pythonfilters as pf` is not included in the script
 8. Execute via `$ python3 kvstest.py`
 
-**Running kvstest on HSUper** (tested on 27th Nov 2022)
+**Running kvstest on HSUper** (tested on 28th Nov 2022)
 1. Clone the MaMiCo-github [[GitHub Setup]]
 2. Create a build folder `$ mkdir build`
 3. Move to build folder `$ cd build`
@@ -17,7 +17,7 @@
 5. From `~/.../MaMiCo/examples` copy `kvstest.ini.template` to your build folder as `kvstest.ini` e.g. `$ cp ~/git_workspace/MaMiCo/examples/kvstest.ini.template kvstest.ini`
 6. From `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder e.g. `$ cp ~/git_workspace/MaMiCo/coupling/tests/kvs-lbmpy/kvstest.py kvstest.py`
 7. Load spack via `$ ml USER-SPACK`
-8. Load pybind11 via `$ spack load py-pybind11@2.9.1`
+8. Load pybind11 via `$ spack load py-pybind11@2.9.1`; this important because this will change the Python version to 3.9.12; in order to avoid the "ModuleNotFoundError" the Python version used when executing the script must be equal to the version used for compilation of MaMiCo
 9. Load cmake `$ ml cmake`
 10. Load gcc via `$ ml gcc` and via `$ gcc --version` make sure gcc 12.1.0 is loaded
 11. Load MPI as pybind11 requires it `$ ml openmpi`
