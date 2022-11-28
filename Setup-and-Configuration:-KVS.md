@@ -18,14 +18,16 @@
 6. From `~/.../MaMiCo/coupling/tests/kvs-lbmpy` copy `kvstest.py` to your build folder e.g. `$ cp ~/git_workspace/MaMiCo/coupling/tests/kvs-lbmpy/kvstest.py kvstest.py`
 7. Load spack via `$ ml USER-SPACK`
 8. Load pybind11 via `$ spack load py-pybind11@2.9.1`; this important because this will change the Python version to 3.9.12; in order to avoid the "ModuleNotFoundError" the Python version used when executing the script must be equal to the version used for compilation of MaMiCo
-9. Load cmake `$ ml cmake`
-10. Load gcc via `$ ml gcc` and via `$ gcc --version` make sure gcc 12.1.0 is loaded
-11. Load MPI as pybind11 requires it `$ ml openmpi`
-12. `$ cmake ..`
-13. via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with pybind11, exit via "c" > "c" > "g"
-14. Compile MaMiCo via `$ make -j16`
-15. In `kvstest.py` ensure that the line `import pythonfilters as pf` is not included in the script
-16. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare); for an example see below...
+9. Load Numpy `$ spack load py-numpy@1.22.4`
+
+10. Load cmake `$ ml cmake`
+11. Load gcc via `$ ml gcc` and via `$ gcc --version` make sure gcc 12.1.0 is loaded
+12. Load MPI as pybind11 requires it `$ ml openmpi`
+13. `$ cmake ..`
+14. via `$ ccmake .` enable pybind11 and MPI, MPI should automatically be enabled upon configuring with pybind11, exit via "c" > "c" > "g"
+15. Compile MaMiCo via `$ make -j16`
+16. In `kvstest.py` ensure that the line `import pythonfilters as pf` is not included in the script
+17. At last, a job will need to be submitted, for which a template is available on the [HSU homepage](https://www.hsu-hh.de/hpc/en/hsuper/#prepare); for an example see below...
 
 ### Example Job-File
   A working example for a job file can be seen here:
