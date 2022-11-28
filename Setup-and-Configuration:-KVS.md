@@ -14,6 +14,7 @@
 * Install Python MatPlotLib via `$ python3 -m pip install --user matplotlib`
 * Install Python LBMPy via `$ python3 -m pip install --user lbmpy`
 * Install IPython via `$ python3 -m pip install --user IPython`
+* Install iPyWidgets via `$ python3 -m pip install --user ipywidgets`
 1. Clone the MaMiCo-github [[GitHub Setup]]
 2. Create a build folder `$ mkdir build`
 3. Move to build folder `$ cd build`
