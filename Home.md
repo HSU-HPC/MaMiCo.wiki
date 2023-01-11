@@ -10,6 +10,7 @@ You can find them here:
 * [[Index Cheatsheet]]
 * [[Github Setup]]
 * [[OpenMPI Installation]]
+* [[Eigen3 Installation]]
 * [[Domain]]
 ### Coupling
 * [[Macroscopic Cell Service]]
