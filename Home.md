@@ -9,6 +9,7 @@ You can find them here:
 * [[Python Interface]]
 * [[Index Cheatsheet]]
 * [[Github Setup]]
+* [[OpenMPI Installation]]
 * [[Domain]]
 ### Coupling
 * [[Macroscopic Cell Service]]
