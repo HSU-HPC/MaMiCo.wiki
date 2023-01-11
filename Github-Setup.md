@@ -1,3 +1,4 @@
+* Install git via ´$ sudo apt-get install git-all´
 * Create a folder for GitHub, e.g. `$ mkdir git_workspace` > cd `cd git_workspace`
 * Initialize git via `$ git init`
 * Configure your GitHub username and user-mail `$ git config user.name "YourUserNameOnGit"` > `$ git config user.email "your.name@hsu-hh.de"`
