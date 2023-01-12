@@ -1,0 +1,1 @@
+* Install OpenFoam according to [[OpenFOAM Installation]]
