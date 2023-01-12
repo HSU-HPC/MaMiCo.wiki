@@ -1,9 +1,10 @@
 (tested on 27th Nov 2022)
+* `$ ssh YOUR_RZ_ID@hsuper-login.hsu-hh.de`
 1. Clone MaMiCo (see affiliated subsection in Wiki [[GitHub Setup]])
-2. Within `~/.../MaMiCo` create a build folder `mkdir build`
-3. Generate cmake files `cmake ..`
-4. Generate cmake settings `ccmake .` > "c" > "c" > "g"
-5. Make sure to load gcc 12.1.0 via `ml gcc`
+2. Within `~/.../MaMiCo` create a build folder `$ mkdir build`
+3. Generate cmake files `$ cmake ..`
+4. Generate cmake settings `$ ccmake .` > "c" > "c" > "g"
+5. Make sure to load gcc 12.1.0 via `$ ml gcc`
 6. Load gcc via `$ ml gcc` and via `$ gcc --version` make sure gcc 12.1.0 is loaded
 7. You may check the available mpi versions using `module spider openmpi`
 8. Load the mpi module via `$ ml openmpi`
