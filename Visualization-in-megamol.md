@@ -1,5 +1,6 @@
 # Megamol
 ## Installation
+For the MS Windows installation steps refer to the [official installation manual](https://github.com/UniStuttgart-VISUS/megamol/blob/master/docs/manual.md).
 * Install the necessary build tools and compilers, as well as CMake and git:
 
     `sudo apt install build-essential cmake cmake-curses-gui git`
@@ -7,22 +8,47 @@
 * As prerequisites, following packages from the repository are required:
 
     `$ sudo apt install curl zip unzip tar xorg-dev libgl1-mesa-dev libglu1-mesa-dev libncurses-dev`
+
 * Clone the megamol repository from GitHub. For the basic features, the latest version of megamol in the [official repository](https://github.com/UniStuttgart-VISUS/megamol) is sufficient. For additional features (visualization of volume data and rendering of animations) use the [experimental repo](https://github.com/reinago/megamol/tree/anim-editor) of Dr. Guido Reina (University of Stuttgart).
 
     `$ git clone https://github.com/UniStuttgart-VISUS/megamol.git`
 
     or for experimental features:
 
-    `$ git clone (https://github.com/reinago/megamol.git`
+    `$ git clone https://github.com/reinago/megamol.git`
 
     Change into the main folder
 
     `$ cd megamol`
 
-* Using the official version, stick to the master branch. For the experimental features checkout the correct branch in the corresponding repo:
+* Using the official version, stick to the master branch. For the experimental features checkout the 'anim-editor' branch in the corresponding repo:
 
    `$ git checkout anim-editor`
 
 * Create a build directory
 
    `$ mkdir build && cd build`
+
+* Open cmake configuration
+
+   `$ ccmake ..`
+
+* Enable MMADIOS plugin (Exact name of the cmake flag depends on the version)
+* Press c to configure, until no more changes are marked. Press g to generate.
+   - Hint: The generation of the build files might take some time during the first installation, as many dependencies will be downloaded and installed by vcpkg (only valid for experimental version).
+
+* Build and install:
+
+   `$ make -j [number of threads] && make install`
+
+* The executable is located in `build/install/bin/`
+
+* Test the installation with the 'Test spheres' example:
+
+   `$ cd install/bin/`
+
+   `$ ./megamol ../examples/testspheres.lua`
+
+## Using Megamol
+This section describes the configuration of megamol to visualize MaMiCo adios2 output. For a more detailed explanation of the configurator read [the megamol manual](https://github.com/UniStuttgart-VISUS/megamol/blob/master/frontend/services/gui/README.md). The navigation the 3D view is explained in [the megamol start guide](https://github.com/UniStuttgart-VISUS/megamol/blob/master/docs/manual.md#view-interaction).
+
