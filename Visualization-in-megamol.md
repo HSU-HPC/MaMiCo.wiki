@@ -1,3 +1,34 @@
+# Writing ADIOS2 output in MaMiCo
+To visualize molecule and/or volume data from MaMiCo in Megamol, the data must be written in the [ADIOS2](https://adios2.readthedocs.io/en/latest/#) file format. To do so follow the steps below:
+
+1. Install adios2 as described in the [installation manual](https://adios2.readthedocs.io/en/latest/setting_up/setting_up.html#install-from-source).
+
+2. If not already done, clone this MaMiCo repository. Checkout the branch kvs_adios
+
+   `git checkout kvs_adios`
+
+3. create a build directory in the MaMiCo folder and enter it:
+
+   `mkdir build && cd build`
+
+4. Configure Cmake:
+
+   `ccmake ..`
+
+   Press c to configure, after that you should see the available Cmake flags. Make sure to enable BUILD_WITH_ADIOS2. Configure with c until no new entries are marked, the hit g to generate.
+
+5. Compile:
+
+   `make -j [number of threads]`
+
+6. Open the .xml configuration file. Set the file name and writing interval for the MD data.
+
+   Example: `<adios2-configuration directory-name="filename.bp" write-every-timestep="x"></adios2-configuration>`
+
+   where an output directory with the name [filename].bp is created and the MD data is written every x'th timestep.
+
+The volume data is written independently from the MD data. Currently the volume output is only implemented for the kvs test in kvstest.py (l. 26, l. 286-292, l.342-358) but should be easy to transfer to similar scripts. To write volume data from the kvs test, open kvstest.ini and set adios2-every-timestep to a number x greater 0. The kvstest will then write volume data to the folder 'kvstest_volume.bp' every x'th timestep.
+
 # Megamol
 ## Installation
 For the MS Windows installation steps refer to the [official installation manual](https://github.com/UniStuttgart-VISUS/megamol/blob/master/docs/manual.md).
