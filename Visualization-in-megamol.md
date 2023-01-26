@@ -36,7 +36,7 @@ For the MS Windows installation steps refer to the [official installation manual
 
     `sudo apt install build-essential cmake cmake-curses-gui git`
 
-* As prerequisites, following packages from the repository are required:
+* As prerequisites, following packages are required:
 
     `$ sudo apt install curl zip unzip tar xorg-dev libgl1-mesa-dev libglu1-mesa-dev libncurses-dev`
 
