@@ -27,7 +27,11 @@ To visualize molecule and/or volume data from MaMiCo in Megamol, the data must b
 
    where an output directory with the name [filename].bp is created and the MD data is written every x'th timestep.
 
-The volume data is written independently from the MD data. Currently the volume output is only implemented for the kvs test in kvstest.py (l. 26, l. 286-292, l.342-358) but should be easy to transfer to similar scripts. To write volume data from the kvs test, open kvstest.ini and set adios2-every-timestep to a number x greater 0. The kvstest will then write volume data to the folder 'kvstest_volume.bp' every x'th timestep.
+The volume data is written independently from the MD data. Currently the volume output is only implemented for the kvs test in kvstest.py (l. 26, l. 286-292, l.342-358) but should be easy to transfer to similar scripts.
+
+To write volume data from the kvs test, open kvstest.ini and set adios2-every-timestep to a number x greater 0. The kvstest will then write volume data to the folder 'kvstest_volume.bp' every x'th timestep.
+
+*Hint: To check if the output was properly written, use the command line tool [BPLS](https://adios2.readthedocs.io/en/latest/ecosystem/utilities.html#bpls-inspecting-data).
 
 # Megamol
 ## Installation
@@ -82,4 +86,21 @@ For the MS Windows installation steps refer to the [official installation manual
 
 ## Using Megamol
 This section describes the configuration of megamol to visualize MaMiCo adios2 output. For a more detailed explanation of the configurator read [the megamol manual](https://github.com/UniStuttgart-VISUS/megamol/blob/master/frontend/services/gui/README.md). The navigation the 3D view is explained in [the megamol start guide](https://github.com/UniStuttgart-VISUS/megamol/blob/master/docs/manual.md#view-interaction).
+
+1. Open Megamol
+
+2. Create a new project or open an existing one.
+
+3. Press F11 or click Windows>Configurator.
+
+4. Set the configuration up as seen in the screenshot or open the example file. (Hint: Add nodes to the flow graph by double clicking in the empty space and selecting the wanted node. Connect nodes via Drag'n'Drop at the intake/output bullets.)
+
+5. Select your Input data by clicking on the triangle on the adiosDataSource node. In the expanded menu click on the left icon to browse your files. The volume renderer needs the input folder containing the volume data and the node feeding the sphere renderer must contain the folder with the data of the MD domain.
+
+6. Hit F11 again or close the configurator with the small x to return to the 3D view. Scroll the mouse wheel (zoom) and click and hold mouse wheel (pan) to move in 3D space to locate your visualized data. Rotate around it holding STRG + left mouse button (or ALT instead of STRG to rotate freely, but I highly recommend not to do this).
+
+### Animation rendering
+Megamol offers some functionality for video rendering, but it comes with some limitations. The old 'cinematic' plugin had some important advantages with respect to the final video quality but comes with some, for most purposes, unacceptable limitations and is not recommended to animate MaMiCo data. Instead a new version of megamol is used with a rather experimental (and yes, sometimes unstable) built-in animator. It comes with some limitations and bugs as well but unlike the cinematic plugin it might be enhanced in the future.
+
+To create an animation open an existing project in the experimental version of megamol from the branch 'anim-editor' of the alternative repo as described in the installation manual above.
 
