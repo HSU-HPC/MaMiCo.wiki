@@ -93,14 +93,38 @@ This section describes the configuration of megamol to visualize MaMiCo adios2 o
 
 3. Press F11 or click Windows>Configurator.
 
-4. Set the configuration up as seen in the screenshot or open the example file. (Hint: Add nodes to the flow graph by double clicking in the empty space and selecting the wanted node. Connect nodes via Drag'n'Drop at the intake/output bullets.)
+4. Set the configuration up as seen in the screenshot or open the [template file](https://github.com/HSU-HPC/MaMiCo/blob/cfa1b2f8f5d94d38a9b4763a9bbf56c3f30bd9ee/adios2_MaMiCo_template.lua). (Hint: Add nodes to the flow graph by double clicking in the empty space and selecting the wanted node. Connect nodes via Drag'n'Drop at the intake/output bullets.)
+
+![MicrosoftTeams-image (2)](https://user-images.githubusercontent.com/91221967/215081973-a8bc45a7-ac7d-4e3c-9431-f13cfe2da23c.png)
 
 5. Select your Input data by clicking on the triangle on the adiosDataSource node. In the expanded menu click on the left icon to browse your files. The volume renderer needs the input folder containing the volume data and the node feeding the sphere renderer must contain the folder with the data of the MD domain.
 
 6. Hit F11 again or close the configurator with the small x to return to the 3D view. Scroll the mouse wheel (zoom) and click and hold mouse wheel (pan) to move in 3D space to locate your visualized data. Rotate around it holding STRG + left mouse button (or ALT instead of STRG to rotate freely, but I highly recommend not to do this).
 
+7. The simulation time can be chosen in the parameter window under view::anim::time. There you can also toggle playback. However this might severly lag for large scenarios.
+
 ### Animation rendering
 Megamol offers some functionality for video rendering, but it comes with some limitations. The old 'cinematic' plugin had some important advantages with respect to the final video quality but comes with some, for most purposes, unacceptable limitations and is not recommended to animate MaMiCo data. Instead a new version of megamol is used with a rather experimental (and yes, sometimes unstable) built-in animator. It comes with some limitations and bugs as well but unlike the cinematic plugin it might be enhanced in the future.
 
 To create an animation open an existing project in the experimental version of megamol from the branch 'anim-editor' of the alternative repo as described in the installation manual above.
+
+In megamol press F5 or click Windows>Animation Editor. On the left hand side you can set a start and end frame and a playback framerate for the renderer.
+Drag and drop the current frame slider or the yellow marker in the timeline window to select the point of time you want to edit.
+
+In the new animation system, any setting can be edited (even the ones for which it makes no sense). The easiest way to start an animation is to tick the auto-capture checkbox and manipulate a parameter. The editor will automatically add a key in the animation window with the set value at the current frame position. You can also add any keys manually with the button on the top of the animator windows. There you also find also a button for deleting keys again. The button frame view is super useful whenever you mess up the view in the animation window....
+
+In the animation timeline view you can see the inserted keys and select them with the left mouse button to edit the value and the interpolation type on the right hand side. The interpolation tangent can be edited in the view directly.
+![megamol_anim](https://user-images.githubusercontent.com/91221967/215090989-e40be74a-b7e1-4975-bfb0-625c572792fb.png)
+
+
+Experiment a little bit with the animation editor to get a feeling for how to use it. Unfortunately there is no documention available yet.
+
+*Hint: It is recommended to use the 'Hermite'-interpolation instead of the 'Cubic Bezier' as the latter one is very unperformant.
+
+To preview an animation hit SHIFT + SPACE, to render it hit SHIFT + R. The "renderer" only manipulates the animated parameters and makes screenshots. This means that you should close all unnecessary windows in megamol and that the video resolution will depend on your screen resolution / window size. This might be fixed in the future. The recorded screenshots are gathered in one folder at the location from where you started megamol.
+
+These frames can be merged together to one video with online tools or software like blender ([Video tutorial on how to do it with blender](https://youtu.be/Bgab9VC_laQ)).
+
+
+
 
