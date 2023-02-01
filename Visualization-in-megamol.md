@@ -93,7 +93,7 @@ This section describes the configuration of megamol to visualize MaMiCo adios2 o
 
 3. Press F11 or click Windows>Configurator.
 
-4. Set the configuration up as seen in the screenshot or open the [template file](https://github.com/HSU-HPC/MaMiCo/blob/cfa1b2f8f5d94d38a9b4763a9bbf56c3f30bd9ee/adios2_MaMiCo_template.lua). (Hint: Add nodes to the flow graph by double clicking in the empty space and selecting the wanted node. Connect nodes via Drag'n'Drop at the intake/output bullets.)
+4. Set the configuration up as seen in the screenshot or open the [template file](https://github.com/HSU-HPC/MaMiCo/blob/cfa1b2f8f5d94d38a9b4763a9bbf56c3f30bd9ee/adios2_MaMiCo_template.lua). (Hint: Add nodes to the flow graph by double clicking in the empty space and selecting the wanted node. Connect nodes via Drag'n'Drop at the intake/output bullets. The properties of the individual nodes are either found in the properties sub-window or in a temporary panel in the configurator when expanded by clicking on the small triangle in the middle of the node)
 
 ![MicrosoftTeams-image (2)](https://user-images.githubusercontent.com/91221967/215081973-a8bc45a7-ac7d-4e3c-9431-f13cfe2da23c.png)
 
@@ -102,6 +102,11 @@ This section describes the configuration of megamol to visualize MaMiCo adios2 o
 6. Hit F11 again or close the configurator with the small x to return to the 3D view. Scroll the mouse wheel (zoom) and click and hold mouse wheel (pan) to move in 3D space to locate your visualized data. Rotate around it holding STRG + left mouse button (or ALT instead of STRG to rotate freely, but I highly recommend not to do this).
 
 7. The simulation time can be chosen in the parameter window under view::anim::time. There you can also toggle playback. However this might severly lag for large scenarios.
+
+### The transfer function (or 'how to make things look fancy')
+
+The renderer nodes take a transfer function as input. This node represents a function, that maps a floating point value to a color value (RGBA). For the visualisation of particles it takes the adios2 variable specified under 'intensity' in the adios_flex_convert node as input value. The function can be edited externally and imported as json string or with the internal editor, by adding points in the graph and moving them around or draw a free hand graph (good luck ;). Make sure to apply the changes or check the auto-apply option and see how it influences the look, to get a feeling for it.
+
 
 ### Animation rendering
 Megamol offers some functionality for video rendering, but it comes with some limitations. The old 'cinematic' plugin had some important advantages with respect to the final video quality but comes with some, for most purposes, unacceptable limitations and is not recommended to animate MaMiCo data. Instead a new version of megamol is used with a rather experimental (and yes, sometimes unstable) built-in animator. It comes with some limitations and bugs as well but unlike the cinematic plugin it might be enhanced in the future.
