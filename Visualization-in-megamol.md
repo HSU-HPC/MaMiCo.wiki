@@ -84,6 +84,10 @@ For the MS Windows installation steps refer to the [official installation manual
 
    `$ ./megamol ../examples/testspheres.lua`
 
+*Hint: By default megamol requires OpenGL 4.6 or later and will crash if the available version is older. To enforce the usage of an older version (possibly necessary e.g. on a virtual machine or on older hardware) call (example: OpenGL 4.0):
+
+   `$ ./megamol --opengl 4.0 ../examples/testspheres.lua`
+
 ## Using Megamol
 This section describes the configuration of megamol to visualize MaMiCo adios2 output. For a more detailed explanation of the configurator read [the megamol manual](https://github.com/UniStuttgart-VISUS/megamol/blob/master/frontend/services/gui/README.md). The navigation the 3D view is explained in [the megamol start guide](https://github.com/UniStuttgart-VISUS/megamol/blob/master/docs/manual.md#view-interaction).
 
