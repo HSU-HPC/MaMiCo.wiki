@@ -111,18 +111,36 @@ This section describes the configuration of megamol to visualize MaMiCo adios2 o
 
 The renderer nodes take a transfer function as input. This node represents a function, that maps a floating point value to a color value (RGBA). For the visualisation of particles it takes the adios2 variable specified under 'intensity' in the adios_flex_convert node as input value. The function can be edited externally and imported as json string or with the internal editor, by adding points in the graph and moving them around or draw a free hand graph (good luck ;). Make sure to apply the changes or check the auto-apply option and see how it influences the look, to get a feeling for it.
 
+### Taking high-resolution screenshots
+The screenshot resolution is usually limited by the screen size resolution. However there is an (unofficial) workaround to capture screenshots with higher resolution
+
+1. Enforce a higher 3D-view resolution: Press F9 or click Windows > Log Console to open the console. In the field "Input" insert the command:
+   
+
+   `mmSetViewFramebufferSize("::View3DGL_1", [X-resolution], [Y-resolution])`
+
+
+   Note that this may significantly decrease the performance or even crash the application or lead to buggy rendering.
+
+2. Write a frame directly from the 3D-View to a file:
+    
+
+   `mmScreenshotEntryPoint("::View3DGL_1", "[path to file]/[filename].png")`
 
 ### Animation rendering
 Megamol offers some functionality for video rendering, but it comes with some limitations. The old 'cinematic' plugin had some important advantages with respect to the final video quality but comes with some, for most purposes, unacceptable limitations and is not recommended to animate MaMiCo data. Instead a new version of megamol is used with a rather experimental (and yes, sometimes unstable) built-in animator. It comes with some limitations and bugs as well but unlike the cinematic plugin it might be enhanced in the future.
 
+*Hint: In the new animation rendering system, there is no explicit option to set the video resolution. To achieve the desired resolution, set the resolution of the 3D-view as described in step 1 in the section "Taking high-resolution screenshots" above.
+
 To create an animation open an existing project in the experimental version of megamol from the branch 'anim-editor' of the alternative repo as described in the installation manual above.
 
-In megamol press F5 or click Windows>Animation Editor. On the left hand side you can set a start and end frame and a playback framerate for the renderer.
+In megamol press F5 or click Windows > Animation Editor. On the left hand side you can set a start and end frame and a playback framerate for the renderer.
 Drag and drop the current frame slider or the yellow marker in the timeline window to select the point of time you want to edit.
 
 In the new animation system, any setting can be edited (even the ones for which it makes no sense). The easiest way to start an animation is to tick the auto-capture checkbox and manipulate a parameter. The editor will automatically add a key in the animation window with the set value at the current frame position. You can also add any keys manually with the button on the top of the animator windows. There you also find also a button for deleting keys again. The button frame view is super useful whenever you mess up the view in the animation window....
 
 In the animation timeline view you can see the inserted keys and select them with the left mouse button to edit the value and the interpolation type on the right hand side. The interpolation tangent can be edited in the view directly.
+
 ![megamol_anim](https://user-images.githubusercontent.com/91221967/215090989-e40be74a-b7e1-4975-bfb0-625c572792fb.png)
 
 
