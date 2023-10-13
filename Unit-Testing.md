@@ -1,3 +1,14 @@
+# Writing a test
+Tests should look like the [MultiMDServiceTest](https://github.com/HSU-HPC/MaMiCo/blob/master/test/unit/tarch/utils/MultiMDServiceTest.cpp) test. The file should end with the suffix _Test_.
+
+# Compiling and trying tests
+Tests are compiled with the command `make testmamico` which, upon success, creates a `testmamico` executable.
+Tests can be executed in two ways:
+* Via `./testmamico nameofthetest` or `mpirun -np 4 ./testmamico nameofthetest`
+* Via `ctest -R nameofthetest` which will use mpirun with 4 ranks if MaMiCo was compiled in parallel mode 
+
+Running the same commands without specifying a test will run all MaMiCo's tests
+
 # Contributions to testing
 * Vahid:
 * Amartya:
