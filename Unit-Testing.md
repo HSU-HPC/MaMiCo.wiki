@@ -1,7 +1,7 @@
-# Guidelines and conventions
+# Guidelines and Conventions
 Tests should look like the [MultiMDServiceTest](https://github.com/HSU-HPC/MaMiCo/blob/master/test/unit/tarch/utils/MultiMDServiceTest.cpp) test. The file should end with the suffix _Test_.
 
-# Compiling and executing tests
+# Compiling and Executing Tests
 Tests are compiled with the command `make testmamico` which, upon success, creates a `testmamico` executable.
 Tests can be executed in two ways:
 * Via `./testmamico nameofthetest` or `mpirun -np 4 ./testmamico nameofthetest`
@@ -9,7 +9,7 @@ Tests can be executed in two ways:
 
 Running the same commands without specifying a test will run all MaMiCo's tests
 
-# Contributions to testing
+# Contributions to Testing
 * Vahid:
 * Amartya:
 * Piet:
