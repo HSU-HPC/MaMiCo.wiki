@@ -10,7 +10,7 @@ Tests can be executed in two ways:
 Running the same commands without specifying a test will run all MaMiCo's tests
 
 # Contributions to Testing
-* Vahid:
+* Vahid: ErrorEstimation, InstanceHandling, MultiMDMediator, services, interfaces
 * Amartya:
 * Piet:
 * Louis:
