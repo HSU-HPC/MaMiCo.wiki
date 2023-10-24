@@ -12,6 +12,6 @@ Running the same commands without specifying a test will run all MaMiCo's tests
 # Contributions to Testing
 * Vahid: ErrorEstimation, InstanceHandling, MultiMDMediator, services, interfaces
 * Amartya:
-* Piet:
+* Piet: filtering, indexing, ParallelTimeIntegrationService, LBCouetteSolver
 * Louis:
 
