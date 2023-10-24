@@ -1,6 +1,8 @@
 # Guidelines and Conventions
 Tests should look like the [MultiMDServiceTest](https://github.com/HSU-HPC/MaMiCo/blob/master/test/unit/tarch/utils/MultiMDServiceTest.cpp) test. The file should end with the suffix _Test_.
 
+The total test time of all tests together must be less than 60 seconds. 
+
 # Compiling and Executing Tests
 Tests are compiled with the command `make testmamico` in your build directory which, upon success, creates a `testmamico` executable.
 Tests can be executed in two ways:
