@@ -11,6 +11,13 @@ Tests can be executed in two ways:
 
 Running the same commands without specifying a test will run all MaMiCo's tests
 
+# Code Coverage
+Coverage of the code can be seen via the `coverage/index.html` in the `build` directory. In order to generate this page, one has to:
+* Run cmake with `BUILD_TESTING=ON`, `ENABLE_COVERAGE=ON`, `DEBUG` mode and `gcc` compiler
+* Build the mamico tests via `make testmamico`
+* Run the mamico tests (see above)
+* `make coverage`
+
 # Contributions to Testing
 * Vahid: ErrorEstimation, InstanceHandling, MultiMDMediator, services, interfaces
 * Amartya:
