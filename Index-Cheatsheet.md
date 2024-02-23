@@ -28,6 +28,8 @@ where the upper row contains the global index of the macroscopic cell (in one of
 | `indexConversion.getCouplingCellSize()`               | = > | `IDXS.getCouplingCellSize()`                  |
 | `_indexConversion->getRanksForCouplingCell()`         | = > | `IDXS.getRanksForGlobalIndex(idx)`            |
 | `_indexConversion->getUniqueRankForCouplingCell(idx)` | = > | `IDXS.getUniqueRankForCouplingCell(idx)`      |
+| `_indexConversion->getGlobalMDDomainOffset()`         | = > | `IDXS.getGlobalMDDomainOffset()`              |
+| `_indexConversion->getGlobalMDDomainSize()`           | = > | `IDXS.getGlobalMDDomainSize()`                |
 
 **Legacy**
 
