@@ -24,7 +24,7 @@ where the upper row contains the global index of the macroscopic cell (in one of
 |-------------------------------------------------------|-----|-----------------------------------------------|
 | `indexConversion.getThisRank()`                       | = > | `IDXS.getRank()`                              |
 | `indexConversion.getLocalNumberCouplingCells()`       | = > | `I11::numberCellsInDomain`                    |
-| `indexConversion.getGlobalNumberCouplingCells()`      | = > | `I13::numberCellsInDomain`                    |
+| `indexConversion.getGlobalNumberCouplingCells()`      | = > | `I09::numberCellsInDomain`                    |
 | `TransferStrategy::getLocalNumberCouplingCells()`     | = > | `I02::linearNumberCellsInDomain`              |
 | `indexConversion.getCouplingCellSize()`               | = > | `IDXS.getCouplingCellSize()`                  |
 | `_indexConversion->getRanksForCouplingCell()`         | = > | `IDXS.getRanksForGlobalIndex(idx)`            |
