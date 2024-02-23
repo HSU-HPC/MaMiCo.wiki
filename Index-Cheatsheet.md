@@ -75,3 +75,33 @@ for (auto idx : I00())
     if (tarch::utils::contains(msi.getSourceRanks(idx), (unsigned int)_rank))
       numCellsSent++;
 ```
+
+***
+
+**Legacy**
+
+```
+some_function(const unsigned int index) {
+  const tarch::la::Vector<dim, unsigned int> globalIndex(
+    coupling::transferstrategies::TransferStrategy<LinkedCell, dim>::_indexConversion.convertLocalToGlobalVectorCellIndex(
+      coupling::transferstrategies::TransferStrategy<LinkedCell, dim>::_indexConversion.getLocalVectorCellIndex(index)));
+  const tarch::la::Vector<dim, unsigned int> globalNumberCells(
+    coupling::transferstrategies::TransferStrategy<LinkedCell, dim>::_indexConversion.getGlobalNumberMacroscopicCells());
+
+  const tarch::la::Vector<dim, double> meshsize(coupling::transferstrategies::TransferStrategy<LinkedCell,dim>
+    ::_indexConversion.getMacroscopicCellSize());
+
+  if(globalIndex[0] == globalNumberCells[0]) do_sth();
+}
+
+```
+
+**New System**
+
+```
+some_function(I01 index) {
+  const tarch::la::Vector<dim, double> meshsize(IDXS.getCouplingCellSize());
+
+  if(index.get()[0] == I09::numberCellsInDomain[0]) do_sth();
+}
+```
