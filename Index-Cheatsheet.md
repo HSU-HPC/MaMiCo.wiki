@@ -28,3 +28,50 @@ where the upper row contains the global index of the macroscopic cell (in one of
 | `indexConversion.getCouplingCellSize()`               | = > | `IDXS.getCouplingCellSize()`                  |
 | `_indexConversion->getRanksForCouplingCell()`         | = > | `IDXS.getRanksForGlobalIndex(idx)`            |
 | `_indexConversion->getUniqueRankForCouplingCell(idx)` | = > | `IDXS.getUniqueRankForCouplingCell(idx)`      |
+
+**Legacy**
+
+```
+const tarch::la::Vector<3, unsigned int> globalIndex(indexConversion.getGlobalVectorCellIndex(_buf.globalCellIndices4RecvBuffer[i]));
+tarch::la::Vector<3, double> cellMidPoint(domainOffset - 0.5 * macroscopicCellSize);
+for (unsigned int d = 0; d < 3; d++) {
+   cellMidPoint[d] = cellMidPoint[d] + ((double)globalIndex[d]) * macroscopicCellSize[d];
+}
+```
+
+**New System**
+
+```
+auto midPoint = _buf.globalCellIndices4RecvBuffer[i].getCellMidPoint();
+```
+
+***
+
+**Legacy**
+
+```
+const tarch::la::Vector<3, unsigned int> cells(indexConversion.getGlobalNumberMacroscopicCells() + tarch::la::Vector<3, unsigned int>(2));
+const unsigned int num = cells[0] * cells[1] * cells[2];
+unsigned int numCellsSent = 0;
+for (unsigned int i = 0; i < num; i++) {
+  if (couetteSolverInterface.sendMacroscopicQuantityToMDSolver(indexConversion.getGlobalVectorCellIndex(i))) {
+    std::vector<unsigned int> ranks = couetteSolverInterface.getSourceRanks(indexConversion.getGlobalVectorCellIndex(i));
+    bool containsThisRank = false;
+    for (unsigned int k = 0; k < ranks.size(); k++) {
+      containsThisRank = containsThisRank || (ranks[k] == (unsigned int)_rank);
+    }
+    if (containsThisRank) {
+      numCellsSent++;
+    }
+  }
+}
+```
+
+**New System**
+
+```
+for (auto idx : I00())
+  if (!I12::contains(idx))
+    if (tarch::utils::contains(msi.getSourceRanks(idx), (unsigned int)_rank))
+      numCellsSent++;
+```
