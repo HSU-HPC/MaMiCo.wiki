@@ -105,3 +105,34 @@ some_function(I01 index) {
   if(index.get()[0] == I09::numberCellsInDomain[0]) do_sth();
 }
 ```
+
+***
+
+**Legacy**
+
+```
+const tarch::la::Vector<3, unsigned int> start(0);
+const tarch::la::Vector<3, unsigned int> end =
+  start + coupling::initRange<dim>(indexConversion.getLocalNumberCouplingCells() + tarch::la::Vector<dim, unsigned int>(2));
+tarch::la::Vector<3, unsigned int> loop(0);
+
+for (loop[2] = start[2]; loop[2] < end[2]; loop[2]++) {
+  for (loop[1] = start[1]; loop[1] < end[1]; loop[1]++) {
+    for (loop[0] = start[0]; loop[0] < end[0]; loop[0]++) {
+      // determine global vector cell index of this cell
+      tarch::la::Vector<dim, unsigned int> globalVectorIndex = coupling::initDimVector<dim>(loop);
+      globalVectorIndex = indexConversion.convertLocalToGlobalVectorCellIndex(globalVectorIndex);
+
+      // call allocateReceiveBuffers for this cell
+      coupling::sendrecv::SendReceiveBuffer<CouplingCell, dim>::allocateReceiveBuffers(dataExchange, globalVectorIndex);
+    }
+  }
+}
+```
+
+**New System**
+
+```
+for (auto idx : I02())
+  coupling::sendrecv::SendReceiveBuffer<CouplingCell, dim>::allocateReceiveBuffers(dataExchange, idx);
+```
