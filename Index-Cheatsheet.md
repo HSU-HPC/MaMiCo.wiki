@@ -18,6 +18,27 @@ where the upper row contains the global index of the macroscopic cell (in one of
 * **VEL** = velocity transfer cell, macro -> MD
 * **MD2M** = 'MD -> Macro' domain = i.e. filtering domain = 'inner' MD domain
 
+# Lookup for shorthands/types
+
+| Alias              | Idx_T_ID | IndexTrait::vector | IndexTrait::local | IndexTrait::md2macro | IndexTrait::noGhost | Used in                       |
+|--------------------|----------|--------------------|-------------------|----------------------|---------------------|-------------------------------|
+| IdxSGAH            | I00      |                    |                   |                      |                     |                               |
+| IdxVGAH, BaseIndex | I01      | X                  |                   |                      |                     |                               |
+| IdxSLAH            | I02      |                    | X                 |                      |                     | MamicoLammpsMDSolverInterface |
+| IdxVLAH            | I03      | X                  | X                 |                      |                     |                               |
+| IdxSGIH            | I04      |                    |                   | X                    |                     |                               |
+| IdxVGIH            | I05      | X                  |                   | X                    |                     |                               |
+| IdxSLIH            | I06      |                    | X                 | X                    |                     |                               |
+| IdxVLIH            | I07      | X                  | X                 | X                    |                     |                               |
+| IdxSGAO            | I08      |                    |                   |                      | X                   |                               |
+| IdxVGAO            | I09      | X                  |                   |                      | X                   |                               |
+| IdxSLAO            | I10      |                    | X                 |                      | X                   | CouplingCellService           |
+| IdxVLAO            | I11      | X                  | X                 |                      | X                   | MDSolverInterface             |
+| IdxSGIO            | I12      |                    |                   | X                    | X                   |                               |
+| IdxVGIO            | I13      | X                  |                   | X                    | X                   | NLM                           |
+| IdxSLIO            | I14      |                    | X                 | X                    | X                   | FilterInterface               |
+| IdxVLIO            | I15      | X                  | X                 | X                    | X                   | NLM                           |
+
 # Indexing refactoring cheatsheet
 
 | Legacy                                                |     | New System                                    |
