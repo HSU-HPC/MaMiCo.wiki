@@ -17,3 +17,14 @@ where the upper row contains the global index of the macroscopic cell (in one of
 * **M** = mass transfer, cell where USHER is active, if enabled
 * **VEL** = velocity transfer cell, macro -> MD
 * **MD2M** = 'MD -> Macro' domain = i.e. filtering domain = 'inner' MD domain
+
+# Indexing refactoring cheatsheet
+
+| Legacy                                                |     | New System                                    |
+|-------------------------------------------------------|-----|-----------------------------------------------|
+| `indexConversion.getRank()`                           | = > | `IDXS.getRank()`                              |
+| `indexConversion.getLocalNumberCouplingCells()`       | = > | `I11::numberCellsInDomain`                    |
+| `TransferStrategy::getLocalNumberCouplingCells()`     | = > | `I02::linearNumberCellsInDomain`              |
+| `indexConversion.getCouplingCellSize()`               | = > | `IDXS.getCouplingCellSize()`                  |
+| `_indexConversion->getRanksForCouplingCell()`         | = > | `IDXS.getRanksForGlobalIndex(idx)`            |
+| `_indexConversion->getUniqueRankForCouplingCell(idx)` | = > | `IDXS.getUniqueRankForCouplingCell(idx)`      |
