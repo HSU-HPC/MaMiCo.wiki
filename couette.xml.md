@@ -1,20 +1,19 @@
-In the following the meaning behind the settings as found in the 'couette.xml' will be explained.
+This section explains the xml-tags and values in the `couette.xml` configuration file.
 
-Standard-Values for a working initial setup are provided.
+Execute `config_generator/run` in the [examples](https://github.com/HSU-HPC/MaMiCo/tree/master/examples) folder in order to create this file with some basic settings.  
+(*Deprecated:* Some template configurations are also provided in the [examples](https://github.com/HSU-HPC/MaMiCo/tree/master/examples) folder.)
+
+In the following (sub)sections, the keys to the corresponding XML tags under `<scenario-configuration>` are explained.
 
 ### **couette-test**
 ### domain
-
-* channelheight
-  >The distance along the z-axis of the two parallel walls enclosing the domain. The domain is defined as being cubic, thus also the total domain size is dictated by this value.<
-* wall-init-velocity
-  > The initial velocity of the wall, stored in a 3-dimensional double-valued vector. Note that it will only be used when `wall-init-cycles` is unequal to zero.
-* wall-init-cycles
-  > The number of coupling cycles in which the velocity defined in `wall-init-velocity` instead of `wall-velocity` is to be used. The transition from `wall-init-velocity` to `wall-velocity` will not be interpolated.
-* wall-velocity
-  > The velocity of the wall, stored in a 3-dimensional double-valued vector.
-* wall-oscilations
-  > Can be used to set an oscilating velocity of the wall which is defined by the following formula `wall-velocity * cos(2PI * wall-oscillations * CYCLE / coupling-cycles)` . Thus the value `wall-oscilations` sets the number of periods that are run over during the simulation.
+Key|Example Value|Description
+---|---|---
+`channelheight`|`50`|The distance along the z-axis of the two parallel walls enclosing the domain. The domain is defined as being cubic, thus also the total domain size is dictated by this value.
+`wall-init-velocity`|`"0.0 ; 0.0 ; 0.0"`|The initial velocity of the wall, stored in a 3-dimensional double-valued vector. Note that it will only be used when `wall-init-cycles` is unequal to zero.
+`wall-init-cycles`|`0`|The number of coupling cycles in which the velocity defined in `wall-init-velocity` instead of `wall-velocity` is to be used. The transition from `wall-init-velocity` to `wall-velocity` will not be interpolated. There is no interpolation between `wall-init-velocity` and `wall-velocity`.
+`wall-velocity`|`"0.5 ; 0.0 ; 0.0"`|The velocity of the wall, stored in a 3-dimensional double-valued vector.
+`wall-oscilations`|`0`|Can be used to set an oscilating velocity of the wall which is defined by the following formula `wall-velocity * cos(2PI * wall-oscillations * CYCLE / coupling-cycles)`. Thus the value `wall-oscilations` sets the number of periods that are run over during the simulation.
   
 ### coupling
 * coupling-cycles
