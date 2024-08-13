@@ -1,7 +1,7 @@
-This section explains the xml-tags and values in the `couette.xml` configuration file.
+This section explains the XML-tags and values in the `couette.xml` configuration file.
 
 Execute `config-generator/run` in the [examples](https://github.com/HSU-HPC/MaMiCo/tree/master/examples) folder in order to create this file with some basic settings.  
-(*Deprecated:* Some template configurations are also provided in the [examples](https://github.com/HSU-HPC/MaMiCo/tree/master/examples) folder.)
+(*Deprecated:* Some template configurations are also provided in the examples folder.)
 
 In the following (sub)sections, the keys to the corresponding XML tags under `<scenario-configuration>` are explained.
 
@@ -10,38 +10,46 @@ In the following (sub)sections, the keys to the corresponding XML tags under `<s
 Key|Example Value|Description
 ---|---|---
 `channelheight`|`50`|The distance along the z-axis of the two parallel walls enclosing the domain. The domain is defined as being cubic, thus also the total domain size is dictated by this value.
-`wall-init-velocity`|`"0.0 ; 0.0 ; 0.0"`|The initial velocity of the wall, stored in a 3-dimensional double-valued vector. Note that it will only be used when `wall-init-cycles` is unequal to zero.
+`wall-init-velocity`|`0.0 ; 0.0 ; 0.0`|The initial velocity of the wall, stored in a 3-dimensional double-valued vector. Note that it will only be used when `wall-init-cycles` is unequal to zero.
 `wall-init-cycles`|`0`|The number of coupling cycles in which the velocity defined in `wall-init-velocity` instead of `wall-velocity` is to be used. The transition from `wall-init-velocity` to `wall-velocity` will not be interpolated. There is no interpolation between `wall-init-velocity` and `wall-velocity`.
-`wall-velocity`|`"0.5 ; 0.0 ; 0.0"`|The velocity of the wall, stored in a 3-dimensional double-valued vector.
+`wall-velocity`|`0.5 ; 0.0 ; 0.0`|The velocity of the wall, stored in a 3-dimensional double-valued vector.
 `wall-oscilations`|`0`|Can be used to set an oscilating velocity of the wall which is defined by the following formula `wall-velocity * cos(2PI * wall-oscillations * CYCLE / coupling-cycles)`. Thus the value `wall-oscilations` sets the number of periods that are run over during the simulation.
   
 ### coupling
 Key|Example Value|Description
 ---|---|---
 `coupling-cycles`|`50`|The total number of coupling cycles to run during the simulation, where each cycle comprises the defined number of MD time steps. Sensible values range from ~200-5000
-`two-way-couping`|`"no"`|If enabled (`"yes"`), MD data is used as boundary conditions for macro solver. Best leave set to `"no"`.
-`send-from-md-to-macro`|`"yes"`|If enabled MD data is transferred, merging and communications to macroscopic solver ranks is allowed. This will **NOT** let MD results influence the marco-scale solver but it used for the generation of .csv-files.
-`send-from-macro-to-md`|`"yes"`|Enables data extraction from couette solver and communication to MD ranks. Recommended to be set to `"yes"`.
+`two-way-couping`|`no`|If enabled (`yes`), MD data is used as boundary conditions for macro solver. Best leave set to `no`.
+`send-from-md-to-macro`|`yes`|If enabled MD data is transferred, merging and communications to macroscopic solver ranks is allowed. This will **NOT** let MD results influence the marco-scale solver but it used for the generation of .csv-files.
+`send-from-macro-to-md`|`yes`|Enables data extraction from couette solver and communication to MD ranks. Recommended to be set to `yes`.
 `filter-init-cycles`|`0`|Number of cycles with two-way-coupling and compute-snr disabled at simulation startup, used for initialisation of noise filter.
-`write-csv-every-timestep`|`10`|Determines interval in which MD-data is written to generated .csv-files for evaluation after the simulation. Use `0` to disable this feature. 
-`compute-snr`|`"no"`|If enabled (`"yes"`), the computed signal-to-noise ratio between filter output and the macroscopic solver is written to stdout. Only use this feature for sequential test!
+`write-csv-every-timestep`|`10`|Determines interval (coupling cycles) in which MD-data is written to generated .csv-files for evaluation after the simulation. Use `0` to disable this feature. 
+`compute-snr`|`no`|If enabled (`yes`), the computed signal-to-noise ratio between filter output and the macroscopic solver is written to stdout. **Only use this feature for sequential test!**
   
 ### macroscopic-solver
-* type
-* viscosity
-* number-of-processes
-* plot-every-timestep
-* init-advance-cycles
-* foam-setup-directory
-* foam-setup-folder
-* boundaries-with-MD
+Key|Example Value|Description
+---|---|---
+`type`|`lb`|Supports `lb` (Lattice Boltzmann (LB) solver), `fd` (simple, sequential finite difference solver), `foam` (sequential, finite difference solver icoFoam from OpenFOAM) or `analytical`. Note that analytic solver only supports flow in x-direction, is only active on rank 0, and that it does not model viscous shear forces in the oscillating wall case (i.e. changes of wall-velocity are propagated through the whole domain instantaneously). The LB solver does not impose these limitations and can be parallelized.
+`viscosity`|`2.14`|Dynamic viscosity of the fluid.
+`number-of-processes`|`1 ; 1 ; 1`|**Only for the LB solver:** Number of LB ranks per direction (x; y; z).
+`plot-every-timestep`|`2`|**Only for the LB solver:** Determines interval (coupling cycles) in which to plot the data (VTK).
+`init-advance-cycles`|`0`|Advances the macroscopic-solver before starting the coupling. Can be used for analytic solver and oscillating wall, to skip couette startup.
+`foam-setup-directory`|`/absolute/path/to/OpenFOAM/setup`|Path to the OpenFOAM setup directory.
+`foam-setup-folder`|`FoamSetup`|Name of the OpenFOAM folder.
+`boundaries-with-MD`|`0; 0; 0; 0; 0; 0; 1; 1; 1; 1; 1; 1`|**Only for the OpenFOAM solver:** Vector of twelve 0s and 1s, with 1 for a boundary of OpenFOAM coupled with MaMiCo (uses the order according to the blockMesh order) and 0 when the boundary shall not be coupled.
 
 ### microscopic-solver
-* type
-* temperature
-* equilibrium-steps
-* number-of-simulations
-* density  
+Key|Example Value|Description
+---|---|---
+`type`|`md`|Supports `md` (SimpleMD), `synthetic` (data from macroscopic plus gaussian noise) or `ls1` (ls1-MarDyn). Synthetic runs sequentially only and does not support parallel communication, so `send-from-md-to-macro` and `send-from-macro-to-md` in [coupling](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#coupling) must be `no`. Hence, in the Synthetic + LB case, `number-of-processes` in [macroscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#macroscopic-solver) must be `1 ; 1 ; 1`.
+`temperature`|`1.1`|Temperature of MD system, is initially applied to the molecules using the thermostat. (Not used by synthetic MD)
+`equilibrium-steps`|`10000`|Number of MD timesteps to run before start of coupled simulation. Can be `0` if MD checkpoint is used. (Not used by synthetic MD)
+`number-of-simulations`|`4`| Total number of MD instances. Set to `1` to disable multi-instance sampling. Set to `dynamic` to change the ensemble size at runtime as required. **Must** be `1` if `type` is `synthetic`. (Synthetic MD does not support multi-instance sampling.)
+`min-number-md`|`1`|**Required for dynamic number of simulations:** Minimum number of MD instances.
+`error-start`|`0.1`|**Required for dynamic number of simulations:** Error threshold at the start of the simulation.
+`error-end`|`0.05`|**Required for dynamic number of simulations:** Error threshold at the end of the simulation.
+`density`|`0.813037037`|Density of the fluid. Should be equal to `molecules-per-direction[0] / domain-size[0] * molecules-per-direction[1] / domain-size[1] * molecules-per-direction[2] / domain-size[2]`, unless MD checkpoint is used.
+`double noise-sigma`|`0.1667`|**Only for the synthetic solver:** Standard deviation of gaussian noise used to emulate MD flow field data.
 
 ### mamico
 ### macroscopic-cell-configuration
