@@ -5,7 +5,7 @@ Execute `config-generator/run` in the [examples](https://github.com/HSU-HPC/MaMi
 
 In the following (sub)sections, the keys to the corresponding XML tags under `<scenario-configuration>` are explained.
 
-## **couette-test**
+## couette-test
 ### domain
 Key|Example Value|Description
 ---|---|---
@@ -125,54 +125,71 @@ Key|Example Value|Description
 `type`|`outerLayers`|The following values are available: `all` applies the thermostat in every cell of the MD region, `outerLayers` applies the thermostat the value defined in `number-layers`, starting with the most outer layer, `onlyOutestLayer` applies the thermostat only in the outest cell layer of the MD region, `nowhere` applies the thermostat nowehere within the MD region.
 `number-layers`|`1`|Number of couplings cells on every border affected by the thermostate if the type is `outerLayers`. 
 
-### **molecular-dynamics**
+## molecular-dynamics
 ### molecule-configuration
-* mass
-* temperature
-* sigma
-* epsilon
-* mean-velocity
+Key|Example Value|Description
+---|---|---
+`mass`|`1.0`|_TODO_
+`temperature`|`1.27`|_TODO_
+`sigma`|`1.0`|_TODO_
+`epsilon`|`1.0`|_TODO_
+`mean-velocity`|`0.0 ; 0.0 ; 0.0`|_TODO_
 
 ### mpi-configuration
-* number-of-processes
+Key|Example Value|Description
+---|---|---
+`number-of-processes`|`1 ; 1 ; 1`|The number of MPI ranks must be divisible over the processes across all dimensions and the number of linked cells must be divisible by the number-of-processes.
 
 ### simulation-configuration
-* dt 
-  >time step size within the molecular dynamics solver. Best leave to the standard value of 0.005 to avoid instability<
-* number-of-timesteps
-* reorganise-memory-every-timesteps
-* cumpute-macroscopic-quantities-every-timestep
-* fix-seed
+Key|Example Value|Description
+---|---|---
+`dt`|`0.005`|Time step size within the molecular dynamics solver. Best leave to the standard value of 0.005 to avoid instability.
+`number-of-timesteps`|`50`|Number of timesteps between coupling cylces.
+`reorganise-memory-every-timesteps`|`20`|_TODO_
+`cumpute-macroscopic-quantities-every-timestep`|`0`|_TODO_
+`fix-seed`|`no`|If enabled (`yes`) simulation runs are reproducible.
 
 ### vtk-configuration
-* filename
-* write-every-timestep
+_TODO:_ What is the difference to [macroscopic-cell-configuration](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#macroscopic-cell-configuration) and [macroscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#macroscopic-solver)?
+Key|Example Value|Description
+---|---|---
+`filename`|`Molecules`|_TODO_
+`write-every-timestep`|`0`|_TODO_
 
 ### adios2-configuration
-* directory-name
-* write-every-timestep
+Key|Example Value|Description
+---|---|---
+`directory-name`|`adiosOutput`|_TODO_
+`write-every-timestep`|`0`|_TODO_
 
 ### checkpoint-configuration
-* filename
-* write-every-timestep
+Only used by Simple MD in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#microscopic-solver).
+Key|Example Value|Description
+---|---|---
+`filename`|`CheckpointSimpleMD`|Filename prefix for Simple MD checkpoints
+`write-every-timestep`|`0`|Checkpoint interval in coupling cycles.
 
 ### domain-configuration
-* xy____init-from-sequential-checkpoint
-* molecules-per-direction
-* domain-size
-* domain-offset
-* cutoff-radius
-* linked-cell-size
-* k_B
-* block-size
+Only used by Simple MD in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#microscopic-solver).
+Key|Example Value|Description
+---|---|---
+`init-from-sequential-checkpoint`|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension) from which to initialize the Simple MD simulation.
+`molecules-per-direction`|`28 ; 28 ; 28`|Number of molecules in the domain along each axis.
+`domain-size`|`30.0 ; 30.0 ; 30.0`|MD domain size along each axis.
+`domain-offset`|`10.0 ; 10.0 ; 2.5`|Position of the MD domain in the macroscopic domain.
+`cutoff-radius`|`2.2`|Lenard-Jones cut-off radius for force pair calculations.
+`linked-cell-size`|`2.5 ; 2.5 ; 2.5`|Linked cell size.
+`k_B`|`1.0`|Boltzmann constant
+`block-size`|`100`|_TODO_
+Multiple directions (Vertical directions `top` or `bottom` or the eight compas directions, such as `north-east` or a combination of both such as `top-west`)|`reflecting`|Either `reflecting` or `periodic` boundary condition.
 
-*[multiple directions] 
-
-### molecular-dynamics
-
-### filter-pipeline
+## filter-pipeline
 ### per-instance
-* output
+Key|Example Value|Description
+---|---|---
+`output`|`md`|The (optional) filter pipeline must define an output filter. If no filter should be applied, use `md`.
 
 ### post-multi-instance
-* output
+Key|Example Value|Description
+---|---|---
+`output`|`md`|The (optional) filter pipeline must define an output filter. If no filter should be applied, use `md`.
