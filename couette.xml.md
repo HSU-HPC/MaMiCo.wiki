@@ -5,7 +5,7 @@ Execute `config-generator/run` in the [examples](https://github.com/HSU-HPC/MaMi
 
 In the following (sub)sections, the keys to the corresponding XML tags under `<scenario-configuration>` are explained.
 
-### **couette-test**
+## **couette-test**
 ### domain
 Key|Example Value|Description
 ---|---|---
@@ -51,55 +51,79 @@ Key|Example Value|Description
 `density`|`0.813037037`|Density of the fluid. Should be equal to `molecules-per-direction[0] / domain-size[0] * molecules-per-direction[1] / domain-size[1] * molecules-per-direction[2] / domain-size[2]`, unless MD checkpoint is used.
 `double noise-sigma`|`0.1667`|**Only for the synthetic solver:** Standard deviation of gaussian noise used to emulate MD flow field data.
 
-### mamico
+### tws-loop
+Optional tag for running the couette test multiple times using different time-window-sizes (tws).  
+**TODO:** Explain this better.
+Key|Example Value|Description
+---|---|---
+`min`|`3`|Starting value of tws.
+`max`|`100`|Stopping value of tws.
+`step`|`5`|Increments tws by step. (Defaults to 1 if not present)
+
+
+## mamico
 ### macroscopic-cell-configuration
-* cell-size
-* linked-cells-per-macroscopic-cell
-* write-every-microscopic-timestep
-* microscopic-filename
-* write-every-macroscopic-timestep
-* macroscopic-filename
+Key|Example Value|Description
+---|---|---
+`cell-size`|`2.5 ; 2.5 ; 2.5`|Coupling cell size.
+`linked-cells-per-macroscopic-cell`|`1 ; 1 ; 1`|Number of MD cells per MaMiCo coupling cell.
+`write-every-microscopic-timestep`|`0`|VTK plotting frequency for the MD solver in coupling cycles.
+`microscopic-filename`|`CouplingCell_micro`|VTK plotting file for the MD solver data.
+`write-every-macroscopic-timestep`|`0`|VTK plotting frequency for the macroscopic solver in coupling cycles.
+`macroscopic-filename`|`CouplingCell_macro`|VTK plotting file for the macroscopic solver data.
 
 ### particle-insertion
-* type
-* maximum-number-of-iterations
-* maximum-number-of-restarts
-* insert-every-timestep
-* tolerance
+Key|Example Value|Description
+---|---|---
+`type`|`none`|_TODO_
+`maximum-number-of-iterations`|`100`|_TODO_
+`maximum-number-of-restarts`|`500`|_TODO_
+`insert-every-timestep`|`10`|_TODO_
+`tolerance`|`0.5`|_TODO_
 
 ### momentum-insertion
-* type
-* outermost-overlap-layer
-* innermost-overlap-layer
+Key|Example Value|Description
+---|---|---
+`type`|`nie-velocity-imposition`|_TODO_
+`outermost-overlap-layer`|`2`|_TODO_
+`innermost-overlap-layer`|`3`|_TODO_
 
 ### tranfer-strategy
-* type
-* mass-flux-west
-* mass-flux-east
-* mass-flux-north
-* mass-flux-south
-* mass-flux-bottom
-* mass-flux-top
-* shift-by-timesteps
+Key|Example Value|Description
+---|---|---
+`type`|`nie-transfer`|_TODO_
+`mass-flux-west`|`yes`|_TODO_
+`mass-flux-east`|`yes`|_TODO_
+`mass-flux-north`|`no`|_TODO_
+`mass-flux-south`|`no`|_TODO_
+`mass-flux-bottom`|`no`|_TODO_
+`mass-flux-top`|`no`|_TODO_
+`shift-by-timesteps`|`0.5`|_TODO_
 
 ### boundary-force
-* type
-  >standard value is `zhou-boundary-force`. The Zhou boundary force compensates for the fact that at the boundaries of the MD domains there are no further molecules to effect the 
-* west
-* east
-* north
-* south
-* bottom
-* top
-* density
-* temperature
+Key|Example Value|Description
+---|---|---
+`type`|`zhou-boundary-force`|_TODO_
+`west`|`yes`|_TODO_
+`east`|`yes`|_TODO_
+`north`|`yes`|_TODO_
+`south`|`yes`|_TODO_
+`bottom`|`yes`|_TODO_
+`top`|`yes`|_TODO_
+`density`|`0.81`|_TODO_
+`temperature`|`1.1`|_TODO_
 
 ### parallel-topology
-* type
+Key|Example Value|Description
+---|---|---
+`type`|`xyz`|Use `xyz` with Simple MD and `zyx` for ls1.
 
 ### thermostat
-* type
-* number-layers
+The thermostat option defines, where to apply the temperature defined in [macroscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#boundary-force) within the MD region.
+Key|Example Value|Description
+---|---|---
+`type`|`outerLayers`|The following values are available: `all` applies the thermostat in every cell of the MD region, `outerLayers` applies the thermostat the value defined in `number-layers`, starting with the most outer layer, `onlyOutestLayer` applies the thermostat only in the outest cell layer of the MD region, `nowhere` applies the thermostat nowehere within the MD region.
+`number-layers`|`1`|Number of couplings cells on every border affected by the thermostate if the type is `outerLayers`. 
 
 ### **molecular-dynamics**
 ### molecule-configuration
