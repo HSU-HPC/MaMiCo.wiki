@@ -16,20 +16,15 @@ Key|Example Value|Description
 `wall-oscilations`|`0`|Can be used to set an oscilating velocity of the wall which is defined by the following formula `wall-velocity * cos(2PI * wall-oscillations * CYCLE / coupling-cycles)`. Thus the value `wall-oscilations` sets the number of periods that are run over during the simulation.
   
 ### coupling
-* coupling-cycles
-  > The total number of coupling cycles to run during the simulation, where each cycle comprises the defined number of MD time steps. Sensible values range from ~200-5000
-* two-way-couping
-  > If enabled MD data is used as boundary conditions for macro solver. Best leave set to `no`.
-* send-from-md-to-macro
-  > If enabled MD data is transferred, merging and communications to macroscopic solver ranks is allowed. This won't let MD results influence the marco-scale solver but it used for the generation of .csv-files.
-* filter-init-cycles
-  > Sets the number of cycles that are run prior to the couette simulation in which where two-way-coupling and compute-snr are forced. disabled. Can be used for initialization of the noise filter.
-* write-csv-every-timestep
-  > Determines interval in which MD-data is written to generated .csv-files for evaluation after the simulation. 
-* send-from-macro-to-md
-  > Enables data extraction from couette solver and communication to MD ranks. Recommended to be set to `yes`
-* compute-snr
-  > If enabled the computed signal-to-noise ratio between filter output and the macroscopic solver is written to stdout. Only use this feature for sequential test
+Key|Example Value|Description
+---|---|---
+`coupling-cycles`|`50`|The total number of coupling cycles to run during the simulation, where each cycle comprises the defined number of MD time steps. Sensible values range from ~200-5000
+`two-way-couping`|`"no"`|If enabled (`"yes"`), MD data is used as boundary conditions for macro solver. Best leave set to `"no"`.
+`send-from-md-to-macro`|`"yes"`|If enabled MD data is transferred, merging and communications to macroscopic solver ranks is allowed. This will **NOT** let MD results influence the marco-scale solver but it used for the generation of .csv-files.
+`send-from-macro-to-md`|`"yes"`|Enables data extraction from couette solver and communication to MD ranks. Recommended to be set to `"yes"`.
+`filter-init-cycles`|`0`|Number of cycles with two-way-coupling and compute-snr disabled at simulation startup, used for initialisation of noise filter.
+`write-csv-every-timestep`|`10`|Determines interval in which MD-data is written to generated .csv-files for evaluation after the simulation. Use `0` to disable this feature. 
+`compute-snr`|`"no"`|If enabled (`"yes"`), the computed signal-to-noise ratio between filter output and the macroscopic solver is written to stdout. Only use this feature for sequential test!
   
 ### macroscopic-solver
 * type
