@@ -126,13 +126,14 @@ Key|Example Value|Description
 `number-layers`|`1`|Number of couplings cells on every border affected by the thermostate if the type is `outerLayers`. 
 
 ## molecular-dynamics
+Configuration specific to the Simple MD solver and only relevant if `md` type is used in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#microscopic-solver).
 ### molecule-configuration
 Key|Example Value|Description
 ---|---|---
-`mass`|`1.0`|_TODO_
-`temperature`|`1.27`|_TODO_
-`sigma`|`1.0`|_TODO_
-`epsilon`|`1.0`|_TODO_
+`mass`|`1.0`|Mass of the individual Lennard-Jones (LJ) particles.
+`temperature`|`1.27`|Temperature of the simulation.
+`sigma`|`1.0`|Distance at which the force between two LJ particles is zero.
+`epsilon`|`1.0`|Maximum of the attractive energy between two LJ particles.
 `mean-velocity`|`0.0 ; 0.0 ; 0.0`|_TODO_
 
 ### mpi-configuration
@@ -150,11 +151,10 @@ Key|Example Value|Description
 `fix-seed`|`no`|If enabled (`yes`) simulation runs are reproducible.
 
 ### vtk-configuration
-_TODO:_ What is the difference to [macroscopic-cell-configuration](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#macroscopic-cell-configuration) and [macroscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#macroscopic-solver)?
 Key|Example Value|Description
 ---|---|---
-`filename`|`Molecules`|_TODO_
-`write-every-timestep`|`0`|_TODO_
+`filename`|`Molecules`|VTK molecules filename.
+`write-every-timestep`|`0`|Frequency for writing VTK files in MD simulation time steps.
 
 ### adios2-configuration
 Key|Example Value|Description
@@ -163,7 +163,6 @@ Key|Example Value|Description
 `write-every-timestep`|`0`|_TODO_
 
 ### checkpoint-configuration
-Only used by Simple MD in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#microscopic-solver).
 Key|Example Value|Description
 ---|---|---
 `filename`|`CheckpointSimpleMD`|Filename prefix for Simple MD checkpoints
