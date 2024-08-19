@@ -1,15 +1,16 @@
 This section explains the XML-tags and values in the `couette.xml` configuration file.
 
 Execute `config-generator/run` in the [examples](https://github.com/HSU-HPC/MaMiCo/tree/master/examples) folder in order to create this file with some basic settings.  
-(*Deprecated:* Some template configurations are also provided in the examples folder.)
+(*Deprecated:* Some template configurations are also provided in the examples folder.)  
 
-In the following (sub)sections, the keys to the corresponding XML tags under `<scenario-configuration>` are explained.
+In the following (sub)sections, the keys to the corresponding XML tags under `<scenario-configuration>` are explained.  
+Keys which can be set using `config-generator/run` are marked with <sup>&dagger;</sup>.
 
 ## couette-test
 ### domain
 Key|Example Value|Description
 ---|---|---
-`channelheight`|`50`|The distance along the z-axis of the two parallel walls enclosing the domain. The domain is defined as being cubic, thus also the total domain size is dictated by this value.
+`channelheight`<sup>&dagger;</sup>|`50`|The distance along the z-axis of the two parallel walls enclosing the domain. The domain is defined as being cubic, thus also the total domain size is dictated by this value.
 `wall-init-velocity`|`0.0 ; 0.0 ; 0.0`|The initial velocity of the wall, stored in a 3-dimensional double-valued vector. Note that it will only be used when `wall-init-cycles` is unequal to zero.
 `wall-init-cycles`|`0`|The number of coupling cycles in which the velocity defined in `wall-init-velocity` instead of `wall-velocity` is to be used. The transition from `wall-init-velocity` to `wall-velocity` will not be interpolated. There is no interpolation between `wall-init-velocity` and `wall-velocity`.
 `wall-velocity`|`0.5 ; 0.0 ; 0.0`|The velocity of the wall, stored in a 3-dimensional double-valued vector.
@@ -19,7 +20,7 @@ Key|Example Value|Description
 Key|Example Value|Description
 ---|---|---
 `coupling-cycles`|`50`|The total number of coupling cycles to run during the simulation, where each cycle comprises the defined number of MD time steps. Sensible values range from ~200-5000
-`two-way-couping`|`no`|If enabled (`yes`), MD data is used as boundary conditions for macro solver. Best leave set to `no`.
+`two-way-couping`<sup>&dagger;</sup>|`no`|If enabled (`yes`), MD data is used as boundary conditions for macro solver. Best leave set to `no`.
 `send-from-md-to-macro`|`yes`|If enabled MD data is transferred, merging and communications to macroscopic solver ranks is allowed. This will **NOT** let MD results influence the marco-scale solver but it used for the generation of .csv-files.
 `send-from-macro-to-md`|`yes`|Enables data extraction from couette solver and communication to MD ranks. Recommended to be set to `yes`.
 `filter-init-cycles`|`0`|Number of cycles with two-way-coupling and compute-snr disabled at simulation startup, used for initialisation of noise filter.
@@ -29,7 +30,7 @@ Key|Example Value|Description
 ### macroscopic-solver
 Key|Example Value|Description
 ---|---|---
-`type`|`lb`|Supports `lb` (Lattice Boltzmann (LB) solver), `fd` (simple, sequential finite difference solver), `foam` (sequential, finite difference solver icoFoam from OpenFOAM) or `analytical`. Note that analytic solver only supports flow in x-direction, is only active on rank 0, and that it does not model viscous shear forces in the oscillating wall case (i.e. changes of wall-velocity are propagated through the whole domain instantaneously). The LB solver does not impose these limitations and can be parallelized.
+`type`<sup>&dagger;</sup>|`lb`|Supports `lb` (Lattice Boltzmann (LB) solver), `fd` (simple, sequential finite difference solver), `foam` (sequential, finite difference solver icoFoam from OpenFOAM) or `analytical`. Note that analytic solver only supports flow in x-direction, is only active on rank 0, and that it does not model viscous shear forces in the oscillating wall case (i.e. changes of wall-velocity are propagated through the whole domain instantaneously). The LB solver does not impose these limitations and can be parallelized.
 `viscosity`|`2.14`|Dynamic viscosity of the fluid.
 `number-of-processes`|`1 ; 1 ; 1`|**Only for the LB solver:** Number of LB ranks per direction (x; y; z).
 `plot-every-timestep`|`2`|**Only for the LB solver:** Determines interval (coupling cycles) in which to plot the data (VTK).
@@ -41,10 +42,10 @@ Key|Example Value|Description
 ### microscopic-solver
 Key|Example Value|Description
 ---|---|---
-`type`|`md`|Supports `md` (SimpleMD), `synthetic` (data from macroscopic plus gaussian noise) or `ls1` (ls1-MarDyn). Synthetic runs sequentially only and does not support parallel communication, so `send-from-md-to-macro` and `send-from-macro-to-md` in [coupling](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#coupling) must be `no`. Hence, in the Synthetic + LB case, `number-of-processes` in [macroscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#macroscopic-solver) must be `1 ; 1 ; 1`.
+`type`<sup>&dagger;</sup>|`md`|Supports `md` (SimpleMD), `synthetic` (data from macroscopic plus gaussian noise) or `ls1` (ls1-MarDyn). Synthetic runs sequentially only and does not support parallel communication, so `send-from-md-to-macro` and `send-from-macro-to-md` in [coupling](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#coupling) must be `no`. Hence, in the Synthetic + LB case, `number-of-processes` in [macroscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#macroscopic-solver) must be `1 ; 1 ; 1`.
 `temperature`|`1.1`|Temperature of MD system, is initially applied to the molecules using the thermostat. (Not used by synthetic MD)
-`equilibrium-steps`|`10000`|Number of MD timesteps to run before start of coupled simulation. Can be `0` if MD checkpoint is used. (Not used by synthetic MD)
-`number-of-simulations`|`4`| Total number of MD instances. Set to `1` to disable multi-instance sampling. Set to `dynamic` to change the ensemble size at runtime as required. **Must** be `1` if `type` is `synthetic`. (Synthetic MD does not support multi-instance sampling.)
+`equilibrium-steps`<sup>(&dagger;)</sup>|`10000`|Number of MD timesteps to run before start of coupled simulation. Can be `0` if MD checkpoint is used. (Not used by synthetic MD)
+`number-of-simulations`<sup>&dagger;</sup>|`4`| Total number of MD instances. Set to `1` to disable multi-instance sampling. Set to `dynamic` to change the ensemble size at runtime as required. **Must** be `1` if `type` is `synthetic`. (Synthetic MD does not support multi-instance sampling.)
 `min-number-md`|`1`|**Required for dynamic number of simulations:** Minimum number of MD instances.
 `error-start`|`0.1`|**Required for dynamic number of simulations:** Error threshold at the start of the simulation.
 `error-end`|`0.05`|**Required for dynamic number of simulations:** Error threshold at the end of the simulation.
@@ -65,7 +66,7 @@ Key|Example Value|Description
 ### macroscopic-cell-configuration
 Key|Example Value|Description
 ---|---|---
-`cell-size`|`2.5 ; 2.5 ; 2.5`|Coupling cell size.
+`cell-size`<sup>&dagger;</sup>|`2.5 ; 2.5 ; 2.5`|Coupling cell size.
 `linked-cells-per-macroscopic-cell`|`1 ; 1 ; 1`|Number of MD cells per MaMiCo coupling cell.
 `write-every-microscopic-timestep`|`0`|VTK plotting frequency for the MD solver in coupling cycles.
 `microscopic-filename`|`CouplingCell_micro`|VTK plotting file for the MD solver data.
@@ -73,9 +74,10 @@ Key|Example Value|Description
 `macroscopic-filename`|`CouplingCell_macro`|VTK plotting file for the macroscopic solver data.
 
 ### particle-insertion
+The particle insertion method is linked to the boundary condition.<sup>(&dagger;)</sup>
 Key|Example Value|Description
 ---|---|---
-`type`|`none`|_TODO_
+`type`|`usher`|Use `usher` for reflecting boundaries (s. [domain-configuration](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#domain-configuration) for Simple MD) and `none` for periodic ones.
 `maximum-number-of-iterations`|`100`|_TODO_
 `maximum-number-of-restarts`|`500`|_TODO_
 `insert-every-timestep`|`10`|_TODO_
@@ -101,9 +103,10 @@ Key|Example Value|Description
 `shift-by-timesteps`|`0.5`|_TODO_
 
 ### boundary-force
+The boundary force is linked to the boundary condition.<sup>(&dagger;)</sup>
 Key|Example Value|Description
 ---|---|---
-`type`|`zhou-boundary-force`|_TODO_
+`type`|`zhou-boundary-force`|Use `zhou-boundary-force` for reflecting boundaries (s. [domain-configuration](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#domain-configuration) for Simple MD) and `none` for periodic ones with `yes` and `no` respectively for all directions below.
 `west`|`yes`|_TODO_
 `east`|`yes`|_TODO_
 `north`|`yes`|_TODO_
@@ -139,7 +142,7 @@ Key|Example Value|Description
 ### mpi-configuration
 Key|Example Value|Description
 ---|---|---
-`number-of-processes`|`1 ; 1 ; 1`|The number of MPI ranks must be divisible over the processes across all dimensions and the number of linked cells must be divisible by the number-of-processes.
+`number-of-processes`<sup>&dagger;</sup>|`1 ; 1 ; 1`|The number of MPI ranks must be divisible over the processes across all dimensions and the number of linked cells must be divisible by the number-of-processes.
 
 ### simulation-configuration
 Key|Example Value|Description
@@ -172,21 +175,21 @@ Key|Example Value|Description
 Only used by Simple MD in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#microscopic-solver).
 Key|Example Value|Description
 ---|---|---
-`init-from-sequential-checkpoint`|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension) from which to initialize the Simple MD simulation.
+`init-from-sequential-checkpoint`<sup>&dagger;</sup>|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension) from which to initialize the Simple MD simulation.
 `molecules-per-direction`|`28 ; 28 ; 28`|Number of molecules in the domain along each axis.
-`domain-size`|`30.0 ; 30.0 ; 30.0`|MD domain size along each axis.
+`domain-size`<sup>&dagger;</sup>|`30.0 ; 30.0 ; 30.0`|MD domain size along each axis.
 `domain-offset`|`10.0 ; 10.0 ; 2.5`|Position of the MD domain in the macroscopic domain.
 `cutoff-radius`|`2.2`|Lenard-Jones cut-off radius for force pair calculations.
 `linked-cell-size`|`2.5 ; 2.5 ; 2.5`|Linked cell size.
 `k_B`|`1.0`|Boltzmann constant
 `block-size`|`100`|_TODO_
-Multiple directions (Vertical directions `top` or `bottom` or the eight compas directions, such as `north-east` or a combination of both such as `top-west`)|`reflecting`|Either `reflecting` or `periodic` boundary condition.
+Multiple directions (Vertical directions `top` or `bottom` or the eight compas directions, such as `north-east` or a combination of both such as `top-west`)<sup>&dagger;</sup>|`reflecting`|Either `reflecting` or `periodic` boundary condition.
 
 ## filter-pipeline
 ### per-instance
 Key|Example Value|Description
 ---|---|---
-`output`|`md`|The (optional) filter pipeline must define an output filter. If no filter should be applied, use `md`.
+`output`<sup>&dagger;</sup>|`md`|The (optional) filter pipeline must define an output filter. If no filter should be applied, use `md`.
 
 ### post-multi-instance
 Key|Example Value|Description
