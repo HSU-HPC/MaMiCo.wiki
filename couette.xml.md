@@ -163,13 +163,13 @@ Key|Example Value|Description
 Key|Example Value|Description
 ---|---|---
 `directory-name`|`adiosOutput`|_TODO_
-`write-every-timestep`|`0`|_TODO_
+`write-every-timestep`|`0`|Output interval in MD simulation time steps.
 
 ### checkpoint-configuration
 Key|Example Value|Description
 ---|---|---
 `filename`|`CheckpointSimpleMD`|Filename prefix for Simple MD checkpoints
-`write-every-timestep`|`0`|Checkpoint interval in coupling cycles.
+`write-every-timestep`|`0`|Checkpoint interval in MD simulation time steps.
 
 ### domain-configuration
 Only used by Simple MD in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#microscopic-solver).
