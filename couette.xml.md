@@ -176,6 +176,7 @@ Only used by Simple MD in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo
 Key|Example Value|Description
 ---|---|---
 `init-from-sequential-checkpoint`<sup>&dagger;</sup>|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension) from which to initialize the Simple MD simulation.
+`init-from-checkpoint`|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension and rank) from which to initialize the Simple MD simulation where every rank reads its corresponding checkpoint file. Used instead of `init-from-sequential-checkpoint` if the checkpoint is split into multiple files (Generated using multiple ranks).
 `molecules-per-direction`|`28 ; 28 ; 28`|Number of molecules in the domain along each axis.
 `domain-size`<sup>&dagger;</sup>|`30.0 ; 30.0 ; 30.0`|MD domain size along each axis.
 `domain-offset`|`10.0 ; 10.0 ; 2.5`|Position of the MD domain in the macroscopic domain.
