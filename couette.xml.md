@@ -1,6 +1,6 @@
 This section explains the XML-tags and values in the `couette.xml` configuration file.
 
-Execute `config-generator/run` in the [examples](https://github.com/HSU-HPC/MaMiCo/tree/master/examples) folder in order to create this file with some basic settings.  
+Execute `./mamico-cfg` in the [tools](https://github.com/HSU-HPC/MaMiCo/tree/master/tools) folder in order to create a `couette.xml` file with some basic settings.  
 (*Deprecated:* Some template configurations are also provided in the examples folder.)  
 
 In the following (sub)sections, the keys to the corresponding XML tags under `<scenario-configuration>` are explained.  
