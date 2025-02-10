@@ -74,7 +74,7 @@ To obtain macroscopic and microscopic solver data for the MaMiCo coupling cells,
 The output file names follow the pattern `<name>_<type>_{coupling cell service id}_<rank>_<timestep>.vtk` where `<type>` may be "CouplingCells" (macroscopic) or "Molecules" (microscopic).
 
 __couette.xml__
-+ [`<scenario-configuration><mamico><coupling-cell-configuration plot-every-timestep=...`](./couette.xml#coupling-cell-configuration)
++ [`<scenario-configuration><mamico><coupling-cell-configuration ...`](./couette.xml#coupling-cell-configuration)
 
 ### CouplingCells
 *TODO*
