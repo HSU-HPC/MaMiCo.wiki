@@ -63,15 +63,15 @@ Key|Example Value|Description
 
 
 ## mamico
-### macroscopic-cell-configuration
+### coupling-cell-configuration
 Key|Example Value|Description
 ---|---|---
 `cell-size`<sup>&dagger;</sup>|`2.5 ; 2.5 ; 2.5`|Coupling cell size.
-`linked-cells-per-macroscopic-cell`|`1 ; 1 ; 1`|Number of MD cells per MaMiCo coupling cell.
-`write-every-microscopic-timestep`|`0`|VTK plotting frequency for the MD solver in coupling cycles.
-`microscopic-filename`|`CouplingCell_micro`|VTK plotting file for the MD solver data.
-`write-every-macroscopic-timestep`|`0`|VTK plotting frequency for the macroscopic solver in coupling cycles.
-`macroscopic-filename`|`CouplingCell_macro`|VTK plotting file for the macroscopic solver data.
+`linked-cells-per-coupling-cell`|`1 ; 1 ; 1`|Number of MD cells per MaMiCo coupling cell.
+`write-every-microscopic-timestep`|`0`|VTK plotting frequency for the MD solver in coupling cycles. ([More](./Output-Formats#molecules))
+`microscopic-filename`|`CouplingCell_micro`|VTK plotting file prefix for the MD solver data. ([More](./Output-Formats#molecules))
+`write-every-macroscopic-timestep`|`0`|VTK plotting frequency for the macroscopic solver in coupling cycles. ([More](./Output-Formats#couplingcells))
+`macroscopic-filename`|`CouplingCell_macro`|VTK plotting file prefix for the macroscopic solver data. ([More](./Output-Formats#couplingcells))
 
 ### particle-insertion
 The particle insertion method is linked to the boundary condition.<sup>(&dagger;)</sup>
