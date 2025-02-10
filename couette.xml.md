@@ -168,15 +168,15 @@ Key|Example Value|Description
 ### checkpoint-configuration
 Key|Example Value|Description
 ---|---|---
-`filename`|`CheckpointSimpleMD`|Filename prefix for Simple MD checkpoints
+`filename`|`CheckpointSimpleMD`|Filename prefix for Simple MD checkpoints to be written. The actual filename will look something like this: `<filename>_<timestep>_<rank>.checkpoint`. The SimpleMD checkpoint format is described [here](./Output-Formats#simplemd-checkpoints).
 `write-every-timestep`|`0`|Checkpoint interval in MD simulation time steps.
 
 ### domain-configuration
 Only used by Simple MD in [microscopic-solver](https://github.com/HSU-HPC/MaMiCo/wiki/couette.xml#microscopic-solver).
 Key|Example Value|Description
 ---|---|---
-`init-from-sequential-checkpoint`<sup>&dagger;</sup>|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension) from which to initialize the Simple MD simulation.
-`init-from-checkpoint`|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension and rank) from which to initialize the Simple MD simulation where every rank reads its corresponding checkpoint file. Used instead of `init-from-sequential-checkpoint` if the checkpoint is split into multiple files (Generated using multiple ranks).
+`init-from-sequential-checkpoint`<sup>&dagger;</sup>|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension) from which to initialize the Simple MD simulation. The SimpleMD checkpoint format is described [here](./Output-Formats#simplemd-checkpoints).
+`init-from-checkpoint`|`CheckpointSimpleMD_10000_reflecting`|Checkpoint filename (without extension and rank) from which to initialize the Simple MD simulation where every rank reads its corresponding checkpoint file. Used instead of `init-from-sequential-checkpoint` if the checkpoint is split into multiple files (Generated using multiple ranks). The SimpleMD checkpoint format is described [here](./Output-Formats#simplemd-checkpoints).
 `molecules-per-direction`|`28 ; 28 ; 28`|Number of molecules in the domain along each axis.
 `domain-size`<sup>&dagger;</sup>|`30.0 ; 30.0 ; 30.0`|MD domain size along each axis.
 `domain-offset`|`10.0 ; 10.0 ; 2.5`|Position of the MD domain in the macroscopic domain.
