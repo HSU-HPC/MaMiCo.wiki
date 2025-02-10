@@ -33,7 +33,7 @@ Key|Example Value|Description
 `type`<sup>&dagger;</sup>|`lb`|Supports `lb` (Lattice Boltzmann (LB) solver), `fd` (simple, sequential finite difference solver), `foam` (sequential, finite difference solver icoFoam from OpenFOAM) or `analytical`. Note that analytic solver only supports flow in x-direction, is only active on rank 0, and that it does not model viscous shear forces in the oscillating wall case (i.e. changes of wall-velocity are propagated through the whole domain instantaneously). The LB solver does not impose these limitations and can be parallelized.
 `viscosity`|`2.14`|Dynamic viscosity of the fluid.
 `number-of-processes`|`1 ; 1 ; 1`|**Only for the LB solver:** Number of LB ranks per direction (x; y; z).
-`plot-every-timestep`|`2`|**Only for the LB solver:** Determines interval (coupling cycles) in which to plot the data (VTK).
+`plot-every-timestep`|`2`|**Only for the LB/FD solver:** Determines interval (coupling cycles) in which to plot the data (VTK as described [here](./Output-Formats#macroscopic-solver)).
 `init-advance-cycles`|`0`|Advances the macroscopic-solver before starting the coupling. Can be used for analytic solver and oscillating wall, to skip couette startup.
 `foam-setup-directory`|`/absolute/path/to/OpenFOAM/setup`|Path to the OpenFOAM setup directory.
 `foam-setup-folder`|`FoamSetup`|Name of the OpenFOAM folder.
