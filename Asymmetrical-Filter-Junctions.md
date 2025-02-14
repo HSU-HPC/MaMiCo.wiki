@@ -29,7 +29,7 @@ Instead, the underlying `FilterPipeline` will look for the following:
 
 ```
 <per-instance output="md">
-  <write-out input="md outer" filtered-values="velocity">
+  <write-out input="md outer" filtered-values="macro-mass macro-momentum">
     <write-to-file-junction wtf1-location="inner-cells.csv" wtf2-location="outer-cells.csv"/>
   </write-out>
 </per-instance>
