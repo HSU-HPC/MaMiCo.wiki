@@ -4,4 +4,4 @@ Date - tba
 * Add vectorization flags to cmake
 * Refactor filtering ([From 2024 refactoring](https://github.com/HSU-HPC/MaMiCo/issues/75))
 * Independent load balancing across MD instances (?)
-* Dynamic load balancing (Independent across MD?)
+* Dynamic load balancing (Independent across MD? Migration of coupling cells?)
