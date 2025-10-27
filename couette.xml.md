@@ -34,6 +34,7 @@ Key|Example Value|Description
 `viscosity`|`2.14`|Dynamic viscosity of the fluid.
 `number-of-processes`|`1 ; 1 ; 1`|**Only for the LB solver:** Number of LB ranks per direction (x; y; z).
 `plot-every-timestep`|`2`|**Only for the LB/FD solver:** Determines interval (coupling cycles) in which to plot the data (VTK as described [here](./Output-Formats#macroscopic-solver)).
+`plot-average-velocity`|`yes`|**Only for the LB solver:** Writes average velocity for each time step into CSV file.
 `init-advance-cycles`|`0`|Advances the macroscopic-solver before starting the coupling. Can be used for analytic solver and oscillating wall, to skip couette startup.
 `foam-setup-directory`|`/absolute/path/to/OpenFOAM/setup`|Path to the OpenFOAM setup directory.
 `foam-setup-folder`|`FoamSetup`|Name of the OpenFOAM folder.
