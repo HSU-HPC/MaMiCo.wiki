@@ -17,3 +17,4 @@ Date - tba
         * for "root" md instance 0 will have a "file-root.xml" or "file-inst0.xml", and for the rest "file.xml"
         * for "all mamico will look for "file-inst0.xml", "file-inst1.xml" ... so forth
     - actual file extension is immaterial since different MD solvers use different config file types, this is just a way for mamico to find the file and give it to the correct instance, mamico does not actually read the file (except for simpleMD)
+* better configuration consistency checking / validation
