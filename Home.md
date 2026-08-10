@@ -15,6 +15,7 @@ You can find them here:
 * [[Domain]]
 * [[ccmake Installation]]
 * [[Output Formats]]
+* [[Kokkos Integration]]
 ### Coupling
 * [[Macroscopic Cell Service]]
 * [[Transfer Strategies]]
