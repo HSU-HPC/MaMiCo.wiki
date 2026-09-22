@@ -1,3 +1,5 @@
+* Merge memsync-WIP to master (GPU perf engg)
+    - Add switch to enable boundary handling mapping
 * Rename "north south east west top bottom" to corresponding "+-xyz"
 * Add vectorization flags to cmake
 * Refactor filtering ([From 2024 refactoring](https://github.com/HSU-HPC/MaMiCo/issues/75))
