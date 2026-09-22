@@ -1,8 +1,12 @@
-Date - tba
-
 * Rename "north south east west top bottom" to corresponding "+-xyz"
 * Add vectorization flags to cmake
 * Refactor filtering ([From 2024 refactoring](https://github.com/HSU-HPC/MaMiCo/issues/75))
+* Debug PiNT with MultiMD
+* Updating and fixing LAMMPS support
+* more GPU refactoring for MAMiCo
+    - GPU-GPU coupling (GPU-md to GPU-cfd)
+    - Move coupling functionality to GPU (transfer strategy, Zhou, Usher, thermostat)
+    - Ensure proper distribution of instances by requesting specific GPU instance explicitly, as all ranks use GPU 0 currently
 * Dynamic load balancing (Independent across MD? Migration of coupling cells?)
 * Implement and test PinT with ls1
 * Fix LAMMPS coupling
@@ -18,6 +22,10 @@ Date - tba
         * for "all mamico will look for "file-inst0.xml", "file-inst1.xml" ... so forth
     - actual file extension is immaterial since different MD solvers use different config file types, this is just a way for mamico to find the file and give it to the correct instance, mamico does not actually read the file (except for simpleMD)
 * better configuration consistency checking / validation
+* Two way coupling with lbmpy (*Test*)
+
+Not planned, but should be tested:
+* ~Multi GPU~ (available through MPI)
 
 Done:
 * Add wall selection to NieVelocityImposition, to allow imposition only on selected walls in MD (only on the left, for instance)
